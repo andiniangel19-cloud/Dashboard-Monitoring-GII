@@ -5,7 +5,6 @@ import logbookDataRaw from '../clean_data/clean_logbook.json';
 import profilesDataRaw from '../clean_data/clean_profiles.json';
 import attendanceDataRaw from '../clean_data/clean_attendances.json';
 
-// Casting data mentah ke tipe any agar TypeScript tidak rewel soal nama properti asli JSON
 const logbookData = logbookDataRaw as any[];
 const profilesData = profilesDataRaw as any[];
 const attendanceData = attendanceDataRaw as any[];
@@ -23,17 +22,29 @@ export default function DashboardPage() {
   const [historyFilter, setHistoryFilter] = useState<'ALL' | 'STAFF' | 'INTERN'>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [expandedUser, setExpandedUser] = useState<string | null>(null);
+  
+  // State data dinamis dengan backup localstorage
   const [addedUsers, setAddedUsers] = useState<any[]>([]);
-  const [newUserData, setNewUserData] = useState({ id: '', name: '', type: 'STAFF' });
-
-  const [newActivity, setNewActivity] = useState({ date: new Date().toISOString().split('T')[0], work: '', status: 'Done', taskLink: '' });
   const [personalLogs, setPersonalLogs] = useState<any[]>([]);
+  
+  const [newUserData, setNewUserData] = useState({ id: '', name: '', type: 'STAFF' });
+  const [newActivity, setNewActivity] = useState({ date: new Date().toISOString().split('T')[0], work: '', status: 'Done', taskLink: '' });
 
+  // 1. JAM REAL-TIME & LOAD DATA DARI LOCALSTORAGE SAAT PERTAMA KALI DIKILIK
   useEffect(() => {
     const timer = setInterval(() => setCurrentTime(new Date()), 1000);
+    
+    // Ambil data yang tersimpan di browser biar pas di-refresh GAK HILANG
+    const savedUsers = localStorage.getItem('gama_added_users');
+    const savedLogs = localStorage.getItem('gama_personal_logs');
+    
+    if (savedUsers) setAddedUsers(JSON.parse(savedUsers));
+    if (savedLogs) setPersonalLogs(JSON.parse(savedLogs));
+
     return () => clearInterval(timer);
   }, []);
 
+  // 2. MASTER DATABASE USER (GABUNGAN BERKAS STATIS + LOCALSTORAGE)
   const masterUserDatabase = useMemo(() => {
     const users = new Map();
     profilesData.forEach((p: any) => {
@@ -49,6 +60,37 @@ export default function DashboardPage() {
     addedUsers.forEach(u => users.set(u.idNama, u));
     return users;
   }, [addedUsers]);
+
+  // 3. LOGIKA AKSI TAMBAH USER (LANGSUNG DI-LOCK KE LOCALSTORAGE)
+  const handleAddNewUser = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (newUserData.id && newUserData.name) {
+      const updatedUsers = [...addedUsers, { 
+        idNama: newUserData.id.toUpperCase(), 
+        fullName: newUserData.name.toUpperCase(), 
+        type: newUserData.type, 
+        position: newUserData.type === 'STAFF' ? 'Staff' : 'Intern' 
+      }];
+      setAddedUsers(updatedUsers);
+      localStorage.setItem('gama_added_users', JSON.stringify(updatedUsers)); // Simpan permanen di browser
+      setNewUserData({ id: '', name: '', type: 'STAFF' });
+      alert("User baru berhasil disimpan permanen di sistem browser!");
+    }
+  };
+
+  // 4. LOGIKA AKSI SETOR AKTIVITAS (LANGSUNG DI-LOCK KE LOCALSTORAGE)
+  const handleAddActivity = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (newActivity.work && currentUser) {
+      // Tambahkan data pemilik laporan di dalam log kustom
+      const logWithUser = { ...newActivity, ownerName: currentUser.fullName, ownerId: currentUser.idNama };
+      const updatedLogs = [logWithUser, ...personalLogs];
+      setPersonalLogs(updatedLogs);
+      localStorage.setItem('gama_personal_logs', JSON.stringify(updatedLogs)); // Simpan permanen di browser
+      setNewActivity({ date: new Date().toISOString().split('T')[0], work: '', status: 'Done', taskLink: '' });
+      alert("Laporan aktivitas berhasil tersimpan di sistem browser!");
+    }
+  };
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -66,16 +108,17 @@ export default function DashboardPage() {
     }
   };
 
-  // Mendefinisikan struktur indeks objek eksplisit [key: string] untuk membasmi eror 7015
+  // 5. MANIPULASI FILTER HISTORY (TERMASUK MEMBACA DATA INPUT MANUAL YANG DISIMPEN)
   const displayHistory = useMemo(() => {
     if (!currentUser) return {};
     const groups: { [key: string]: { type: string, logs: any[] } } = {};
     
     if (currentUser.type !== 'ADMIN') {
+      const myCustomLogs = personalLogs.filter(log => log.ownerId === currentUser.idNama);
       const dbLogs = currentUser.type === 'STAFF' 
         ? attendanceData.filter(a => (a.ID_Karyawan || a.ID_Nama || a.id_nama) === currentUser.idNama).map(a => ({ date: a.Date || a.Tanggal, work: a.work_summary || a["Deskripsi Aktivitas"], status: a.task_status || 'Done', taskLink: a.task_link || '' }))
         : logbookData.filter(l => l.NAMA?.toUpperCase() === currentUser.fullName).map(l => ({ date: l.Tanggal || l.Date, work: l['Deskripsi Aktivitas'] || l.work_summary, status: 'Done', taskLink: l.task_link || '' }));
-      return { [currentUser.fullName]: { type: currentUser.type, logs: [...personalLogs, ...dbLogs] } };
+      return { [currentUser.fullName]: { type: currentUser.type, logs: [...myCustomLogs, ...dbLogs] } };
     }
 
     const filteredStaff = attendanceData.filter(a => (a.ID_Karyawan || a.ID_Nama || a.id_nama)?.toLowerCase().includes(searchQuery.toLowerCase()));
@@ -87,16 +130,31 @@ export default function DashboardPage() {
         if (!groups[id]) groups[id] = { type: 'STAFF', logs: [] };
         groups[id].logs.push({ date: a.Date || a.Tanggal, work: a.work_summary || a["Deskripsi Aktivitas"], status: a.task_status || 'Done', taskLink: a.task_link || '' });
       });
+      // Masukkan input manual staff ke dalam monitoring admin
+      personalLogs.filter(log => log.ownerName.toLowerCase().includes(searchQuery.toLowerCase())).forEach(log => {
+        if(masterUserDatabase.get(log.ownerId)?.type === 'STAFF') {
+          if (!groups[log.ownerId]) groups[log.ownerId] = { type: 'STAFF', logs: [] };
+          groups[log.ownerId].logs.unshift({ date: log.date, work: log.work, status: log.status, taskLink: log.taskLink });
+        }
+      });
     }
+    
     if (historyFilter === 'ALL' || historyFilter === 'INTERN') {
       filteredIntern.forEach(l => {
         const name = l.NAMA;
         if (!groups[name]) groups[name] = { type: 'INTERN', logs: [] };
         groups[name].logs.push({ date: l.Tanggal || l.Date, work: l['Deskripsi Aktivitas'] || l.work_summary, status: 'Done', taskLink: l.task_link || '' });
       });
+      // Masukkan input manual intern ke dalam monitoring admin
+      personalLogs.filter(log => log.ownerName.toLowerCase().includes(searchQuery.toLowerCase())).forEach(log => {
+        if(masterUserDatabase.get(log.ownerId)?.type === 'INTERN') {
+          if (!groups[log.ownerName]) groups[log.ownerName] = { type: 'INTERN', logs: [] };
+          groups[log.ownerName].logs.unshift({ date: log.date, work: log.work, status: log.status, taskLink: log.taskLink });
+        }
+      });
     }
     return groups;
-  }, [currentUser, historyFilter, personalLogs, searchQuery]);
+  }, [currentUser, historyFilter, personalLogs, searchQuery, masterUserDatabase]);
 
   if (!isLoggedIn) {
     return (
@@ -157,7 +215,7 @@ export default function DashboardPage() {
                         </div>
                         <div className="bg-black p-8 rounded-[2.5rem] text-white">
                             <p className="text-[9px] font-black uppercase opacity-60 text-white">Data Points</p>
-                            <h2 className="text-5xl font-black mt-2 text-white">{attendanceData.length + logbookData.length}</h2>
+                            <h2 className="text-5xl font-black mt-2 text-white">{attendanceData.length + logbookData.length + personalLogs.length}</h2>
                         </div>
                   </div>
                 </>
@@ -165,7 +223,7 @@ export default function DashboardPage() {
                 <>
                   <div className="bg-white p-10 rounded-[3.5rem] border border-pink-100 shadow-sm col-span-2 text-black">
                     <h4 className="text-xs font-black text-pink-600 mb-6 uppercase italic">Input Aktivitas Harian</h4>
-                    <form onSubmit={(e) => { e.preventDefault(); if(newActivity.work){ setPersonalLogs([newActivity, ...personalLogs]); setNewActivity({ date: new Date().toISOString().split('T')[0], work: '', status: 'Done', taskLink: '' }); alert("Data Terkirim!"); } }} className="space-y-5">
+                    <form onSubmit={handleAddActivity} className="space-y-5">
                         <div className="grid grid-cols-2 gap-4">
                             <input type="date" value={newActivity.date} onChange={e => setNewActivity({...newActivity, date: e.target.value})} className="p-4 bg-gray-50 rounded-2xl text-xs font-bold border-none text-black" required />
                             <select value={newActivity.status} onChange={e => setNewActivity({...newActivity, status: e.target.value})} className="p-4 bg-gray-50 rounded-2xl text-xs font-bold border-none text-black">
@@ -253,7 +311,7 @@ export default function DashboardPage() {
                                     <span className="text-gray-300 font-normal">Tidak ada file</span>
                                   )}
                                 </td>
-                                <td className="py-6 whitespace-nowrap"><span className={`px-4 py-1.5 rounded-xl text-[8px] font-black uppercase ${log.status === 'Done' ? 'bg-green-50 text-green-600' : 'bg-orange-50 text-orange-600'}`}>{log.status}</span></td>
+                                <td className="py-6 whitespace-nowrap"><span className={`px-4 py-1.5 rounded-xl text-[8px] font-black uppercase ${log.status === 'Done' ? 'bg-green-100 text-green-600' : 'bg-orange-100 text-orange-600'}`}>{log.status}</span></td>
                               </tr>
                             ))}
                           </tbody>
@@ -289,7 +347,7 @@ export default function DashboardPage() {
 
             <div className="bg-black p-12 rounded-[4rem] shadow-2xl text-white">
                 <h3 className="text-white font-black text-xl mb-8 italic">Register New User</h3>
-                <form onSubmit={(e)=>{e.preventDefault(); if(newUserData.id){setAddedUsers([...addedUsers, {idNama: newUserData.id.toUpperCase(), fullName: newUserData.name.toUpperCase(), type: newUserData.type, position: newUserData.type==='STAFF'?'Staff':'Intern'}]); setNewUserData({id:'',name:'',type:'STAFF'}); alert("User Added!");}}} className="grid grid-cols-1 md:grid-cols-4 gap-6 items-end">
+                <form onSubmit={handleAddNewUser} className="grid grid-cols-1 md:grid-cols-4 gap-6 items-end">
                     <div><p className="text-[9px] font-black text-gray-500 mb-3 uppercase">ID Login</p><input value={newUserData.id} onChange={e=>setNewUserData({...newUserData, id: e.target.value})} className="w-full p-4 bg-white/10 border border-white/20 rounded-2xl text-white font-bold text-xs outline-none" placeholder="ID..." required /></div>
                     <div><p className="text-[9px] font-black text-gray-500 mb-3 uppercase">Full Name</p><input value={newUserData.name} onChange={e=>setNewUserData({...newUserData, name: e.target.value})} className="w-full p-4 bg-white/10 border border-white/20 rounded-2xl text-white font-bold text-xs outline-none" placeholder="Name..." required /></div>
                     <div><p className="text-[9px] font-black text-gray-500 mb-3 uppercase">Category</p><select value={newUserData.type} onChange={e=>setNewUserData({...newUserData, type: e.target.value})} className="w-full p-4 bg-white/10 border border-white/20 rounded-2xl text-white font-bold text-xs outline-none"><option value="STAFF" className="text-black">STAFF</option><option value="INTERN" className="text-black">INTERN</option></select></div>
