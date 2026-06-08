@@ -23,28 +23,40 @@ export default function DashboardPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [expandedUser, setExpandedUser] = useState<string | null>(null);
   
-  // State data dinamis dengan backup localstorage
+  // Ambil data awal kosong dulu agar SSR Next.js di Vercel tidak error/crash
   const [addedUsers, setAddedUsers] = useState<any[]>([]);
   const [personalLogs, setPersonalLogs] = useState<any[]>([]);
   
   const [newUserData, setNewUserData] = useState({ id: '', name: '', type: 'STAFF' });
   const [newActivity, setNewActivity] = useState({ date: new Date().toISOString().split('T')[0], work: '', status: 'Done', taskLink: '' });
 
-  // 1. JAM REAL-TIME & LOAD DATA DARI LOCALSTORAGE SAAT PERTAMA KALI DIKILIK
+  // PENGUNCI DATA: Load data dari localStorage HANYA setelah komponen siap di browser (Client-Side)
   useEffect(() => {
     const timer = setInterval(() => setCurrentTime(new Date()), 1000);
     
-    // Ambil data yang tersimpan di browser biar pas di-refresh GAK HILANG
-    const savedUsers = localStorage.getItem('gama_added_users');
-    const savedLogs = localStorage.getItem('gama_personal_logs');
-    
-    if (savedUsers) setAddedUsers(JSON.parse(savedUsers));
-    if (savedLogs) setPersonalLogs(JSON.parse(savedLogs));
+    if (typeof window !== 'undefined') {
+      const savedUsers = localStorage.getItem('gama_added_users');
+      const savedLogs = localStorage.getItem('gama_personal_logs');
+      
+      if (savedUsers) {
+        try {
+          setAddedUsers(JSON.parse(savedUsers));
+        } catch (e) {
+          console.error(e);
+        }
+      }
+      if (savedLogs) {
+        try {
+          setPersonalLogs(JSON.parse(savedLogs));
+        } catch (e) {
+          console.error(e);
+        }
+      }
+    }
 
     return () => clearInterval(timer);
   }, []);
 
-  // 2. MASTER DATABASE USER (GABUNGAN BERKAS STATIS + LOCALSTORAGE)
   const masterUserDatabase = useMemo(() => {
     const users = new Map();
     profilesData.forEach((p: any) => {
@@ -61,7 +73,6 @@ export default function DashboardPage() {
     return users;
   }, [addedUsers]);
 
-  // 3. LOGIKA AKSI TAMBAH USER (LANGSUNG DI-LOCK KE LOCALSTORAGE)
   const handleAddNewUser = (e: React.FormEvent) => {
     e.preventDefault();
     if (newUserData.id && newUserData.name) {
@@ -72,21 +83,23 @@ export default function DashboardPage() {
         position: newUserData.type === 'STAFF' ? 'Staff' : 'Intern' 
       }];
       setAddedUsers(updatedUsers);
-      localStorage.setItem('gama_added_users', JSON.stringify(updatedUsers)); // Simpan permanen di browser
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('gama_added_users', JSON.stringify(updatedUsers));
+      }
       setNewUserData({ id: '', name: '', type: 'STAFF' });
       alert("User baru berhasil disimpan permanen di sistem browser!");
     }
   };
 
-  // 4. LOGIKA AKSI SETOR AKTIVITAS (LANGSUNG DI-LOCK KE LOCALSTORAGE)
   const handleAddActivity = (e: React.FormEvent) => {
     e.preventDefault();
     if (newActivity.work && currentUser) {
-      // Tambahkan data pemilik laporan di dalam log kustom
       const logWithUser = { ...newActivity, ownerName: currentUser.fullName, ownerId: currentUser.idNama };
       const updatedLogs = [logWithUser, ...personalLogs];
       setPersonalLogs(updatedLogs);
-      localStorage.setItem('gama_personal_logs', JSON.stringify(updatedLogs)); // Simpan permanen di browser
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('gama_personal_logs', JSON.stringify(updatedLogs));
+      }
       setNewActivity({ date: new Date().toISOString().split('T')[0], work: '', status: 'Done', taskLink: '' });
       alert("Laporan aktivitas berhasil tersimpan di sistem browser!");
     }
@@ -108,7 +121,6 @@ export default function DashboardPage() {
     }
   };
 
-  // 5. MANIPULASI FILTER HISTORY (TERMASUK MEMBACA DATA INPUT MANUAL YANG DISIMPEN)
   const displayHistory = useMemo(() => {
     if (!currentUser) return {};
     const groups: { [key: string]: { type: string, logs: any[] } } = {};
@@ -130,7 +142,6 @@ export default function DashboardPage() {
         if (!groups[id]) groups[id] = { type: 'STAFF', logs: [] };
         groups[id].logs.push({ date: a.Date || a.Tanggal, work: a.work_summary || a["Deskripsi Aktivitas"], status: a.task_status || 'Done', taskLink: a.task_link || '' });
       });
-      // Masukkan input manual staff ke dalam monitoring admin
       personalLogs.filter(log => log.ownerName.toLowerCase().includes(searchQuery.toLowerCase())).forEach(log => {
         if(masterUserDatabase.get(log.ownerId)?.type === 'STAFF') {
           if (!groups[log.ownerId]) groups[log.ownerId] = { type: 'STAFF', logs: [] };
@@ -145,7 +156,6 @@ export default function DashboardPage() {
         if (!groups[name]) groups[name] = { type: 'INTERN', logs: [] };
         groups[name].logs.push({ date: l.Tanggal || l.Date, work: l['Deskripsi Aktivitas'] || l.work_summary, status: 'Done', taskLink: l.task_link || '' });
       });
-      // Masukkan input manual intern ke dalam monitoring admin
       personalLogs.filter(log => log.ownerName.toLowerCase().includes(searchQuery.toLowerCase())).forEach(log => {
         if(masterUserDatabase.get(log.ownerId)?.type === 'INTERN') {
           if (!groups[log.ownerName]) groups[log.ownerName] = { type: 'INTERN', logs: [] };
@@ -311,7 +321,7 @@ export default function DashboardPage() {
                                     <span className="text-gray-300 font-normal">Tidak ada file</span>
                                   )}
                                 </td>
-                                <td className="py-6 whitespace-nowrap"><span className={`px-4 py-1.5 rounded-xl text-[8px] font-black uppercase ${log.status === 'Done' ? 'bg-green-100 text-green-600' : 'bg-orange-100 text-orange-600'}`}>{log.status}</span></td>
+                                <td className="py-6 whitespace-nowrap"><span className={`px-4 py-1.5 rounded-xl text-[8px] font-black uppercase ${log.status === 'Done' ? 'bg-green-50 text-green-600' : 'bg-orange-100 text-orange-600'}`}>{log.status}</span></td>
                               </tr>
                             ))}
                           </tbody>
