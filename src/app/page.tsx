@@ -1,9 +1,14 @@
 "use client";
 
 import React, { useState, useMemo, useEffect } from 'react';
-import logbookData from '../clean_data/clean_logbook.json';
-import profilesData from '../clean_data/clean_profiles.json';
-import attendanceData from '../clean_data/clean_attendances.json';
+import logbookDataRaw from '../clean_data/clean_logbook.json';
+import profilesDataRaw from '../clean_data/clean_profiles.json';
+import attendanceDataRaw from '../clean_data/clean_attendances.json';
+
+// Casting data mentah ke tipe any agar TypeScript tidak rewel soal nama properti asli JSON
+const logbookData = logbookDataRaw as any[];
+const profilesData = profilesDataRaw as any[];
+const attendanceData = attendanceDataRaw as any[];
 
 export default function DashboardPage() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -21,13 +26,7 @@ export default function DashboardPage() {
   const [addedUsers, setAddedUsers] = useState<any[]>([]);
   const [newUserData, setNewUserData] = useState({ id: '', name: '', type: 'STAFF' });
 
-  // Ditambahkan kolom taskLink untuk menyimpan tautan folder/file tugas
-  const [newActivity, setNewActivity] = useState({ 
-    date: new Date().toISOString().split('T')[0], 
-    work: '', 
-    status: 'Done',
-    taskLink: '' 
-  });
+  const [newActivity, setNewActivity] = useState({ date: new Date().toISOString().split('T')[0], work: '', status: 'Done', taskLink: '' });
   const [personalLogs, setPersonalLogs] = useState<any[]>([]);
 
   useEffect(() => {
@@ -43,7 +42,9 @@ export default function DashboardPage() {
     });
     logbookData.forEach((l: any) => {
       const name = l.NAMA?.toUpperCase();
-      if (name && !users.has(name)) users.set(name, { idNama: name, fullName: name, position: "Data Science Intern", type: 'INTERN' });
+      if (name && !users.has(name)) {
+        users.set(name, { idNama: name, fullName: name, position: "Data Science Intern", type: 'INTERN' });
+      }
     });
     addedUsers.forEach(u => users.set(u.idNama, u));
     return users;
@@ -65,14 +66,15 @@ export default function DashboardPage() {
     }
   };
 
+  // Mendefinisikan struktur indeks objek eksplisit [key: string] untuk membasmi eror 7015
   const displayHistory = useMemo(() => {
     if (!currentUser) return {};
     const groups: { [key: string]: { type: string, logs: any[] } } = {};
     
     if (currentUser.type !== 'ADMIN') {
       const dbLogs = currentUser.type === 'STAFF' 
-        ? attendanceData.filter(a => (a.ID_Karyawan || a.ID_Nama || a.id_nama) === currentUser.idNama).map(a => ({ date: a.Date, work: a.work_summary, status: a.task_status, taskLink: a.task_link || '' }))
-        : logbookData.filter(l => l.NAMA?.toUpperCase() === currentUser.fullName).map(l => ({ date: l.Tanggal, work: l['Deskripsi Aktivitas'], status: 'Done', taskLink: l.task_link || '' }));
+        ? attendanceData.filter(a => (a.ID_Karyawan || a.ID_Nama || a.id_nama) === currentUser.idNama).map(a => ({ date: a.Date || a.Tanggal, work: a.work_summary || a["Deskripsi Aktivitas"], status: a.task_status || 'Done', taskLink: a.task_link || '' }))
+        : logbookData.filter(l => l.NAMA?.toUpperCase() === currentUser.fullName).map(l => ({ date: l.Tanggal || l.Date, work: l['Deskripsi Aktivitas'] || l.work_summary, status: 'Done', taskLink: l.task_link || '' }));
       return { [currentUser.fullName]: { type: currentUser.type, logs: [...personalLogs, ...dbLogs] } };
     }
 
@@ -83,14 +85,14 @@ export default function DashboardPage() {
       filteredStaff.forEach(a => {
         const id = a.ID_Karyawan || a.ID_Nama || a.id_nama;
         if (!groups[id]) groups[id] = { type: 'STAFF', logs: [] };
-        groups[id].logs.push({ date: a.Date, work: a.work_summary, status: a.task_status, taskLink: a.task_link || '' });
+        groups[id].logs.push({ date: a.Date || a.Tanggal, work: a.work_summary || a["Deskripsi Aktivitas"], status: a.task_status || 'Done', taskLink: a.task_link || '' });
       });
     }
     if (historyFilter === 'ALL' || historyFilter === 'INTERN') {
       filteredIntern.forEach(l => {
         const name = l.NAMA;
         if (!groups[name]) groups[name] = { type: 'INTERN', logs: [] };
-        groups[name].logs.push({ date: l.Tanggal, work: l['Deskripsi Aktivitas'], status: 'Done', taskLink: l.task_link || '' });
+        groups[name].logs.push({ date: l.Tanggal || l.Date, work: l['Deskripsi Aktivitas'] || l.work_summary, status: 'Done', taskLink: l.task_link || '' });
       });
     }
     return groups;
@@ -161,9 +163,8 @@ export default function DashboardPage() {
                 </>
               ) : (
                 <>
-                  {/* MODIFIKASI FORM: INPUT TUGAS & UPLOAD LINK FOLDER */}
                   <div className="bg-white p-10 rounded-[3.5rem] border border-pink-100 shadow-sm col-span-2 text-black">
-                    <h4 className="text-xs font-black text-pink-600 mb-6 uppercase italic">Input Aktivitas Harian & Link Tugas</h4>
+                    <h4 className="text-xs font-black text-pink-600 mb-6 uppercase italic">Input Aktivitas Harian</h4>
                     <form onSubmit={(e) => { e.preventDefault(); if(newActivity.work){ setPersonalLogs([newActivity, ...personalLogs]); setNewActivity({ date: new Date().toISOString().split('T')[0], work: '', status: 'Done', taskLink: '' }); alert("Data Terkirim!"); } }} className="space-y-5">
                         <div className="grid grid-cols-2 gap-4">
                             <input type="date" value={newActivity.date} onChange={e => setNewActivity({...newActivity, date: e.target.value})} className="p-4 bg-gray-50 rounded-2xl text-xs font-bold border-none text-black" required />
@@ -172,12 +173,11 @@ export default function DashboardPage() {
                                 <option value="In Progress">Proses (In Progress)</option>
                             </select>
                         </div>
-                        <textarea value={newActivity.work} onChange={e=>setNewActivity({...newActivity, work: e.target.value})} className="w-full p-5 bg-gray-50 rounded-[2rem] text-xs font-bold border-none h-24 text-black focus:ring-2 focus:ring-pink-100 outline-none" placeholder="Apa pencapaianmu hari ini?" required />
+                        <textarea value={newActivity.work} onChange={e=>setNewActivity({...newActivity, work: e.target.value})} className="w-full p-5 bg-gray-50 rounded-[2rem] text-xs font-bold border-none h-28 text-black" placeholder="Apa pencapaianmu hari ini?" required />
                         
-                        {/* INPUT TAMBAHAN LINK TUGAS */}
                         <div className="space-y-1">
                           <label className="text-[9px] font-black text-gray-400 ml-4 uppercase">Link Google Drive / GitHub Folder Tugas (Opsional)</label>
-                          <input type="url" value={newActivity.taskLink} onChange={e=>setNewActivity({...newActivity, taskLink: e.target.value})} className="w-full p-4 bg-gray-50 rounded-2xl text-xs font-bold border-none text-black focus:ring-2 focus:ring-pink-100 outline-none" placeholder="https://drive.google.com/... atau https://github.com/..." />
+                          <input type="url" value={newActivity.taskLink} onChange={e=>setNewActivity({...newActivity, taskLink: e.target.value})} className="w-full p-4 bg-gray-50 rounded-2xl text-xs font-bold border-none text-black outline-none" placeholder="https://drive.google.com/... atau https://github.com/..." />
                         </div>
 
                         <button className="bg-pink-600 text-white w-full py-5 rounded-[2rem] font-black text-[11px] shadow-xl shadow-pink-100 uppercase tracking-widest">Setor Laporan</button>
@@ -210,56 +210,59 @@ export default function DashboardPage() {
             </div>
 
             <div className="space-y-6 text-black">
-              {Object.keys(displayHistory).map(name => (
-                <div key={name} className="bg-white rounded-[3.5rem] border border-pink-50 overflow-hidden shadow-sm text-black">
-                  {currentUser.type === 'ADMIN' ? (
-                    <button onClick={() => setExpandedUser(expandedUser === name ? null : name)} className="w-full flex justify-between items-center p-8 hover:bg-pink-50/30 transition-all text-black">
-                      <div className="text-left">
-                        <p className={`font-black text-sm uppercase tracking-tight ${displayHistory[name].type === 'INTERN' ? 'text-blue-500' : 'text-pink-600'}`}>{name}</p>
-                        <p className="text-[9px] text-gray-400 font-bold uppercase mt-1">{displayHistory[name].logs.length} Data Entries</p>
+              {Object.keys(displayHistory).map(name => {
+                const currentGroup = (displayHistory as any)[name];
+                return (
+                  <div key={name} className="bg-white rounded-[3.5rem] border border-pink-50 overflow-hidden shadow-sm text-black">
+                    {currentUser.type === 'ADMIN' ? (
+                      <button onClick={() => setExpandedUser(expandedUser === name ? null : name)} className="w-full flex justify-between items-center p-8 hover:bg-pink-50/30 transition-all text-black">
+                        <div className="text-left">
+                          <p className={`font-black text-sm uppercase tracking-tight ${currentGroup.type === 'INTERN' ? 'text-blue-500' : 'text-pink-600'}`}>{name}</p>
+                          <p className="text-[9px] text-gray-400 font-bold uppercase mt-1">{currentGroup.logs.length} Data Entries</p>
+                        </div>
+                        <span className="font-black text-gray-200">{expandedUser === name ? '▲' : '▼'}</span>
+                      </button>
+                    ) : (
+                      <div className="p-8 bg-pink-50/20 border-b border-pink-50 text-black">
+                        <h3 className="font-black text-gray-800 text-sm uppercase mt-1">Riwayat Aktivitas: {name}</h3>
                       </div>
-                      <span className="font-black text-gray-200">{expandedUser === name ? '▲' : '▼'}</span>
-                    </button>
-                  ) : (
-                    <div className="p-8 bg-pink-50/20 border-b border-pink-50 text-black">
-                      <h3 className="font-black text-gray-800 text-sm uppercase mt-1">Riwayat Aktivitas: {name}</h3>
-                    </div>
-                  )}
+                    )}
 
-                  {(expandedUser === name || currentUser.type !== 'ADMIN') && (
-                    <div className="p-10 bg-white overflow-x-auto text-black">
-                      <table className="w-full text-left text-black">
-                        <thead className="text-[9px] font-black text-gray-300 uppercase tracking-widest">
-                          <tr>
-                            <th className="pb-6">Waktu</th>
-                            <th className="pb-6">Deskripsi</th>
-                            <th className="pb-6">Folder Tugas</th>
-                            <th className="pb-6">Status</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-gray-50 text-black">
-                          {displayHistory[name].logs.map((log: any, idx: number) => (
-                            <tr key={idx} className="text-black">
-                              <td className="py-6 text-[10px] font-black text-gray-400 w-36">{log.date}</td>
-                              <td className="py-6 text-xs italic text-gray-600 pr-10 leading-relaxed">"{log.work}"</td>
-                              <td className="py-6 text-xs font-bold">
-                                {log.taskLink ? (
-                                  <a href={log.taskLink} target="_blank" rel="noopener noreferrer" className="text-pink-600 underline hover:text-pink-800 transition-colors">
-                                    📁 Buka Folder
-                                  </a>
-                                ) : (
-                                  <span className="text-gray-300 font-normal">Tidak ada file</span>
-                                )}
-                              </td>
-                              <td className="py-6 whitespace-nowrap"><span className={`px-4 py-1.5 rounded-xl text-[8px] font-black uppercase ${log.status === 'Done' ? 'bg-green-50 text-green-600' : 'bg-orange-50 text-orange-600'}`}>{log.status}</span></td>
+                    {(expandedUser === name || currentUser.type !== 'ADMIN') && (
+                      <div className="p-10 bg-white overflow-x-auto text-black">
+                        <table className="w-full text-left text-black">
+                          <thead className="text-[9px] font-black text-gray-300 uppercase tracking-widest">
+                            <tr>
+                              <th className="pb-6">Waktu</th>
+                              <th className="pb-6">Deskripsi</th>
+                              <th className="pb-6">Folder Tugas</th>
+                              <th className="pb-6">Status</th>
                             </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  )}
-                </div>
-              ))}
+                          </thead>
+                          <tbody className="divide-y divide-gray-50 text-black">
+                            {currentGroup.logs.map((log: any, idx: number) => (
+                              <tr key={idx} className="text-black">
+                                <td className="py-6 text-[10px] font-black text-gray-400 w-40">{log.date}</td>
+                                <td className="py-6 text-xs italic text-gray-600 pr-16 leading-relaxed">"{log.work}"</td>
+                                <td className="py-6 text-xs font-bold">
+                                  {log.taskLink ? (
+                                    <a href={log.taskLink} target="_blank" rel="noopener noreferrer" className="text-pink-600 underline hover:text-pink-800 transition-colors">
+                                      📁 Buka Folder
+                                    </a>
+                                  ) : (
+                                    <span className="text-gray-300 font-normal">Tidak ada file</span>
+                                  )}
+                                </td>
+                                <td className="py-6 whitespace-nowrap"><span className={`px-4 py-1.5 rounded-xl text-[8px] font-black uppercase ${log.status === 'Done' ? 'bg-green-50 text-green-600' : 'bg-orange-50 text-orange-600'}`}>{log.status}</span></td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
         )}
