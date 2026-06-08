@@ -1,0 +1,98 @@
+[
+  {
+    "Id":1,
+    "ID_Nama":"TK",
+    "Full_Name":"TRISTA KHARISMA",
+    "Role":"Customer Support",
+    "Email":"trista.kharisma@gamaintegra.com",
+    "Position":"Customer Support"
+  },
+  {
+    "Id":2,
+    "ID_Nama":"TR",
+    "Full_Name":"TOTO RAHARJO",
+    "Role":"CTO",
+    "Email":"toto.raharjo@gamaintegra.com",
+    "Position":"CTO"
+  },
+  {
+    "Id":3,
+    "ID_Nama":"AAL",
+    "Full_Name":"AN'ANQINUDIN LAHITAMA",
+    "Role":"COO",
+    "Email":"anqi.tama@gamaintegra.com",
+    "Position":"COO"
+  },
+  {
+    "Id":4,
+    "ID_Nama":"AHN",
+    "Full_Name":"ARIS HUTAN NUGRAHA",
+    "Role":"Project Manager",
+    "Email":"aris.nugraha@gamaintegra.com",
+    "Position":"Project Manager"
+  },
+  {
+    "Id":5,
+    "ID_Nama":"AS",
+    "Full_Name":"AGUS SUPRIYONO",
+    "Role":"Web Developer",
+    "Email":"agus.supriyono@gamaintegra.com",
+    "Position":"Web Developer"
+  },
+  {
+    "Id":6,
+    "ID_Nama":"MNF",
+    "Full_Name":"M. NIAM FAUZI",
+    "Role":"Web Developer",
+    "Email":"niam.fauzi@gamaintegra.com",
+    "Position":"Web Developer"
+  },
+  {
+    "Id":7,
+    "ID_Nama":"TS",
+    "Full_Name":"TEPY SEPTIAWAN",
+    "Role":"Web Developer",
+    "Email":"tepy.septiawan@gamaintegra.com",
+    "Position":"Web Developer"
+  },
+  {
+    "Id":8,
+    "ID_Nama":"JIS",
+    "Full_Name":"JANE IRIANING SUTARJO",
+    "Role":"Finance",
+    "Email":"jane.irianing@gamaintegra.com",
+    "Position":"Finance"
+  },
+  {
+    "Id":9,
+    "ID_Nama":"FR",
+    "Full_Name":"FATHU RIZQILLAH",
+    "Role":"Project Manager",
+    "Email":"fathu.rizqillah@gamaintegra.com",
+    "Position":"Project Manager"
+  },
+  {
+    "Id":10,
+    "ID_Nama":"SD",
+    "Full_Name":"SURYA DARMAWAN",
+    "Role":"Mobile Developer",
+    "Email":"surya.darmawan@gamaintegra.com",
+    "Position":"Mobile Developer"
+  },
+  {
+    "Id":11,
+    "ID_Nama":"FRP",
+    "Full_Name":"FAROZI RIZKY PUTRA",
+    "Role":"Web Developer",
+    "Email":"farozi.rizky@gamaintegra.com",
+    "Position":"Web Developer"
+  },
+  {
+    "Id":12,
+    "ID_Nama":"IGN",
+    "Full_Name":"ILHAM GARIN NUGROHO",
+    "Role":"Web Developer",
+    "Email":"ilham.garin@gamaintegra.com",
+    "Position":"Web Developer"
+  }
+]

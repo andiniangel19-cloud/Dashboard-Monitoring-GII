@@ -1,0 +1,962 @@
+[
+  {
+    "No.":1.0,
+    "NAMA":"DIMAS NUR HUDA",
+    "Tanggal":"2026-02-09",
+    "Deskripsi Aktivitas":"perkenalan singkat, pembagian tugas-tugas dari masing-masing divisi, dan sistem kerja intansi Jam kerja di GII dari jam 08.00-16.00 Meet jam 11 siang (senin-jumat) Minggu 1 dan 2 belajar mandiri materi nanti akan di share di grup tele Mulai buat git lab untuk bisa saling terhubung Pembagian tim akan menyusul hari ini hanya perkenalan singkat tools yang di gunakan dan waktu kerja",
+    "Jam MASUK":"10:00:00",
+    "Jam KELUAR":"11:00:00"
+  },
+  {
+    "No.":2.0,
+    "NAMA":"DIMAS NUR HUDA",
+    "Tanggal":"2026-02-10",
+    "Deskripsi Aktivitas":"Belajar mandiri sesuai materi yg diberikan oleh PT gamma dan sesuai divisi yang diampu, dilanjutkan dengan kelas penjurusan mata kuliah sistem pendukung keputusan",
+    "Jam MASUK":"10:00:00",
+    "Jam KELUAR":"15:20:00"
+  },
+  {
+    "No.":3.0,
+    "NAMA":"DIMAS NUR HUDA",
+    "Tanggal":"2026-02-11",
+    "Deskripsi Aktivitas":"Belajar mandiri mengenai Unified Modeling Language (UML) fokus pada use case, activity, sequence, dan class diagram",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":4.0,
+    "NAMA":"DIMAS NUR HUDA",
+    "Tanggal":"2026-02-12",
+    "Deskripsi Aktivitas":"Belajar mandiri mengenai Unified Modeling Language (UML) fokus pada use case saja",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":5.0,
+    "NAMA":"DIMAS NUR HUDA",
+    "Tanggal":"2026-02-13",
+    "Deskripsi Aktivitas":"Belajar mandiri mengenai Unified Modeling Language (UML) fokus pada activity diagram saja",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":6.0,
+    "NAMA":"DIMAS NUR HUDA",
+    "Tanggal":"2026-02-14",
+    "Deskripsi Aktivitas":"libur",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":7.0,
+    "NAMA":"DIMAS NUR HUDA",
+    "Tanggal":"2026-02-16",
+    "Deskripsi Aktivitas":"Tidak ada kegiatan (Cuti bersama tahun baru imlek)",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":8.0,
+    "NAMA":"DIMAS NUR HUDA",
+    "Tanggal":"2026-02-17",
+    "Deskripsi Aktivitas":"Tidak ada kegiatan (Cuti bersama tahun baru imlek)",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":9.0,
+    "NAMA":"DIMAS NUR HUDA",
+    "Tanggal":"2026-02-18",
+    "Deskripsi Aktivitas":"Belajar mandiri melanjutkan mengenai Unified Modeling Language (UML) fokus pada sequence diagram saja",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":10.0,
+    "NAMA":"DIMAS NUR HUDA",
+    "Tanggal":"2026-02-19",
+    "Deskripsi Aktivitas":"Belajar mandiri mengenai Unified Modeling Language (UML) fokus pada class diagram saja",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":11.0,
+    "NAMA":"DIMAS NUR HUDA",
+    "Tanggal":"2026-02-20",
+    "Deskripsi Aktivitas":"Memahami tools yang akan di gunakan dalam kerja sama tim di intansi, seperti Hoppscotch, Gitlab, Figma, dan explore mengenai roadmap pada role based Software Architect dengan materi awal pengenalan pada role tersebut",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":12.0,
+    "NAMA":"DIMAS NUR HUDA",
+    "Tanggal":"2026-02-21",
+    "Deskripsi Aktivitas":"libur",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":13.0,
+    "NAMA":"DIMAS NUR HUDA",
+    "Tanggal":"2026-02-23",
+    "Deskripsi Aktivitas":"Belajar mandiri memahami workflow yang sudah di jelaskan oleh pak ahmad, mempelajari laporan , dan memahami roadmap tentang Application Level Architecture",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":14.0,
+    "NAMA":"DIMAS NUR HUDA",
+    "Tanggal":"2026-02-24",
+    "Deskripsi Aktivitas":"Mempelajari roadmap pada bagian Architect Responsibilities yang berisi materi Define and decide development technology and platform Define development standards, e.g., coding standards, tools, review processes, test approach, etc.",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":15.0,
+    "NAMA":"DIMAS NUR HUDA",
+    "Tanggal":"2026-02-25",
+    "Deskripsi Aktivitas":"Masih mempelajari roadmap pada role Software Architect dan memperdalam pengetahuan tentang Important Skills yang ada",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":16.0,
+    "NAMA":"DIMAS NUR HUDA",
+    "Tanggal":"2026-02-26",
+    "Deskripsi Aktivitas":"Mempelajari roadmap pada bagian Technical Skills tentang Experience in software development, Experience in project management Knowledge of one or more programming languages, such as Java, Python, JavaScript, Ruby, Rust, and C, Knowledge of different development platforms",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":17.0,
+    "NAMA":"DIMAS NUR HUDA",
+    "Tanggal":"2026-02-27",
+    "Deskripsi Aktivitas":"Memperdalam Software Architect pada roadmap dengan materi, Programming Languages, dan Patterns and design principles",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":18.0,
+    "NAMA":"DIMAS NUR HUDA",
+    "Tanggal":"2026-02-28",
+    "Deskripsi Aktivitas":"Libur",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":19.0,
+    "NAMA":"DIMAS NUR HUDA",
+    "Tanggal":"2026-03-02",
+    "Deskripsi Aktivitas":"Karena masih di perkenankan untuk belajar mandiri, maka untuk hari ini masih memperdalam roadmap pada role software architect dengan materi Architectures",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":20.0,
+    "NAMA":"DIMAS NUR HUDA",
+    "Tanggal":"2026-03-03",
+    "Deskripsi Aktivitas":"Jobdesk baru untuk minggu ini diminta untuk riset mengenai Trello, Jira, Click Up, dan untuk hari ini saya mulai dari Trello terlebih dahulu, dan menyicil dokumentasi riset",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":21.0,
+    "NAMA":"DIMAS NUR HUDA",
+    "Tanggal":"2026-03-04",
+    "Deskripsi Aktivitas":"Untuk hari ini sedang menyicil laporan dan mengeksplor jira dan click up, sekaligus menginvite teman-teman ui\/ux serta teman-teman data analyst",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":22.0,
+    "NAMA":"DIMAS NUR HUDA",
+    "Tanggal":"2026-03-05",
+    "Deskripsi Aktivitas":"Melanjutkan penulisan dokumentasi dan riset, serta membaca beberapa kutipan atau jurnal tentang 3 tools tersebut",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"M RIZKY RAMADHAN",
+    "Tanggal":"2026-02-09",
+    "Deskripsi Aktivitas":"perkenalan dann penjelasan kontrak magang. Jam kerja di GII dari jam 08.00-16.00 Meet jam 11 siang (senin-jumat) Minggu 1 dan 2 belajar mandiri materi nanti akan di share di grup tele Mulai buat git lab untuk bisa saling terhubung",
+    "Jam MASUK":"10:00:00",
+    "Jam KELUAR":"10:50:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"M RIZKY RAMADHAN",
+    "Tanggal":"2026-02-10",
+    "Deskripsi Aktivitas":"jam 09:40-12:10 kuliah setelah itu melanjutkan belajar mandiri",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"M RIZKY RAMADHAN",
+    "Tanggal":"2026-02-11",
+    "Deskripsi Aktivitas":"belajar mandiri : wireframe uiux",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"M RIZKY RAMADHAN",
+    "Tanggal":"2026-02-12",
+    "Deskripsi Aktivitas":"belajar mandiri tools tools figma",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"M RIZKY RAMADHAN",
+    "Tanggal":"2026-02-13",
+    "Deskripsi Aktivitas":"belajar mandiri membuat latihan tampilan uiux web marketplace",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"M RIZKY RAMADHAN",
+    "Tanggal":"2026-02-14",
+    "Deskripsi Aktivitas":"LIBUR",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"M RIZKY RAMADHAN",
+    "Tanggal":"2026-02-16",
+    "Deskripsi Aktivitas":"Tidak ada kegiatan (Cuti bersama tahun baru imlek)",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"M RIZKY RAMADHAN",
+    "Tanggal":"2026-02-17",
+    "Deskripsi Aktivitas":"LIBUR ( tahun baru imlek)",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"M RIZKY RAMADHAN",
+    "Tanggal":"2026-02-18",
+    "Deskripsi Aktivitas":"belajar mandiri",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"M RIZKY RAMADHAN",
+    "Tanggal":"2026-02-19",
+    "Deskripsi Aktivitas":"Belajar mandiri : mempelajari tentang prototyping",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"M RIZKY RAMADHAN",
+    "Tanggal":"2026-02-20",
+    "Deskripsi Aktivitas":"Belajar mandiri (Conceptual Design)",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"M RIZKY RAMADHAN",
+    "Tanggal":"2026-02-21",
+    "Deskripsi Aktivitas":"Libur",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"M RIZKY RAMADHAN",
+    "Tanggal":"2026-02-23",
+    "Deskripsi Aktivitas":"Belajar mandiri : Human Decision Making (ux)",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"M RIZKY RAMADHAN",
+    "Tanggal":"2026-02-24",
+    "Deskripsi Aktivitas":"Belajar mandiri : Behavior Change Strategies(kebiasaan user \/(ux))",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"M RIZKY RAMADHAN",
+    "Tanggal":"2026-02-25",
+    "Deskripsi Aktivitas":"Belajar mandiri : Creating Urgency dan Make Users Act Easily",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"M RIZKY RAMADHAN",
+    "Tanggal":"2026-02-26",
+    "Deskripsi Aktivitas":"Belajar mandiri : splashh screen",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"M RIZKY RAMADHAN",
+    "Tanggal":"2026-02-27",
+    "Deskripsi Aktivitas":"Belajar mandiri : melanjutkan project marketplace",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"M RIZKY RAMADHAN",
+    "Tanggal":"2026-02-28",
+    "Deskripsi Aktivitas":"liburr",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"M RIZKY RAMADHAN",
+    "Tanggal":"2026-03-02",
+    "Deskripsi Aktivitas":"Belajar Mandiri user stories memahami kemauan user",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"M RIZKY RAMADHAN",
+    "Tanggal":"2026-03-03",
+    "Deskripsi Aktivitas":"Melakukan Riset mengenai : Trello,Jira ,Click Up",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"M RIZKY RAMADHAN",
+    "Tanggal":"2026-03-04",
+    "Deskripsi Aktivitas":"melanjutkan Riset mengenai : Trello,Jira ,Click Up",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"YOVELLA JENY LIANASARI",
+    "Tanggal":"2026-02-09",
+    "Deskripsi Aktivitas":"Perkenalan anggota magang, pembagian devisi, penjelasan jadwal magang, dan penjelasan penggunaan tools yg akan di gunakan",
+    "Jam MASUK":"10:00:00",
+    "Jam KELUAR":"11:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"YOVELLA JENY LIANASARI",
+    "Tanggal":"2026-02-10",
+    "Deskripsi Aktivitas":"Belajar mandiri mengenai dasar UI\/UX serta konsep Design Thinking dengan fokus pada tahap empathize dan define, yaitu memahami kebutuhan, perilaku, dan permasalahan pengguna melalui analisissederhana, serta mencari permasalahan utama sebagai dasar dalam proses perancangan antarmuka.",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"YOVELLA JENY LIANASARI",
+    "Tanggal":"2026-02-11",
+    "Deskripsi Aktivitas":"Belajar mandiri mengenai perancangan UI\/UX dengan menerapkan konsep Design Thinking pada tahap ideate. Kegiatan ini meliputi pengembangan ide solusi berdasarkan permasalahan yg ada seperti kasus bully di sekolah, kemudian melakukan pembuatan user persona untuk merepresentasikan karakter dan kebutuhan pengguna, serta membuattuser flow sebagai gambaran alur interaksi pengguna dalam penggunaan aplikasi yang akan dirancang nanti.",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"YOVELLA JENY LIANASARI",
+    "Tanggal":"2026-02-12",
+    "Deskripsi Aktivitas":"Belajar mandiri membuat desain website marketplace di figma, belajar auto layout, color palette, Jenis font, ukuran grid, dll",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"YOVELLA JENY LIANASARI",
+    "Tanggal":"2026-02-13",
+    "Deskripsi Aktivitas":"Bepajar mandiri melanjutakan desain web dan belajar beberapa tools di figma.",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"YOVELLA JENY LIANASARI",
+    "Tanggal":"2026-02-14",
+    "Deskripsi Aktivitas":"Libur",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"YOVELLA JENY LIANASARI",
+    "Tanggal":"2026-02-16",
+    "Deskripsi Aktivitas":"Tidak ada kegiatan (Cuti bersama tahun baru imlek)",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"YOVELLA JENY LIANASARI",
+    "Tanggal":"2026-02-17",
+    "Deskripsi Aktivitas":"Tidak ada kegiatan (Libur hari raya imlek)",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"YOVELLA JENY LIANASARI",
+    "Tanggal":"2026-02-18",
+    "Deskripsi Aktivitas":"Belajar mandiri mengenai Human Decision Making dan Behavior Change Strategies dengan mempelajari sepuluh materi utama, yaitu BJ Fogg\u2019s Behavior Model, CREATE Action Funnel, Spectrum of Thinking Interventions, Dual Process Theory, Nudge Theory, Persuasive Technology, Behavioral Science, Behavioral Economics, Behavioral Design, dan BJ Fogg\u2019s Behavior Grid. pada materitersebut kita memahami bagaimana pengguna mengambil keputusan& faktor yang memengaruhi prilaku usser serta pembuatan akun gitlab",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"YOVELLA JENY LIANASARI",
+    "Tanggal":"2026-02-19",
+    "Deskripsi Aktivitas":"Belajar mandiri dengan mempelajari perubahan prilaku pada materi Cheating dan Make or Change Habits. Materi Cheating membahas penyediaan jalan pintas bagi pengguna melalui pendekatan defaulting, making it incidental, dan automate the act of repetition agar pengguna lebih mudah mencapai tujuan. dan Make or Change Habits, help user avoiding the cue membahas pengurangan kebiasaan yang tidak diinginkan, sedangkan replace the routine membahas penggantian rutinitas lama dengan alur baru dalam iterasi.",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"YOVELLA JENY LIANASARI",
+    "Tanggal":"2026-02-20",
+    "Deskripsi Aktivitas":"Belajar mandiri dengan melanjutkan materi pada Make or Change Habits, fokus pada Using Conscious Awareness to Interfere, Mindfulness to Avoid Acting on the Cue, daan Crowding Out Old Habits with New Behaviors pada materi tersebut mempelajari bagaimana desain UX membantu mengubah perilaku pengguna secara lebih sadar. serta melakukan pengamatan dan analisis perilaku pengguna, penerapan mindfulness,upaya mengganti kebiasaan lama dengan yang lebih efektif melalui perancangan, pengujian, dan iterasi.",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"YOVELLA JENY LIANASARI",
+    "Tanggal":"2026-02-21",
+    "Deskripsi Aktivitas":"Libur",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"YOVELLA JENY LIANASARI",
+    "Tanggal":"2026-02-23",
+    "Deskripsi Aktivitas":"Belajar Mandiri dengan 5 materi yaitu New Behavior,Nir Eyal\u2019s Hook Model,Cue Routine Reward Model, Support Conscious Action, serta Educate & Encourage User. Dalam materi ini dapat dicontohkan, pada sebuah aplikasi notifikasi berperan sebagai cue, kebiasaan membuka fitur tertentu menjadi routine, dan poin menjadi reward untuk membentuk new behavior. Selain itu, juga memberi penjelasan singkat dan ajakan yang membantu user memahami tujuan fitur serta mendorong user berpikir sebelum bertindak.",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"YOVELLA JENY LIANASARI",
+    "Tanggal":"2026-02-24",
+    "Deskripsi Aktivitas":"Belajar mandiri membuat desain mobile awalan (logo, login,register,berana) untuk mempelajari membuat animasi bergerak di figma",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"YOVELLA JENY LIANASARI",
+    "Tanggal":"2026-02-25",
+    "Deskripsi Aktivitas":"Belajar mandiri dengan materi User Persona mempelajari kebutuhan pengguna, masalah dan profil pengguna (umur,pekerjaan,sifat,dll), selain itu juga mempelajari materi mengenai Target Outcome, Target Actor, dan Target Action ketiga materi ini digunakan dalam mengidentifikasi siapa yang menggunakan sistem dan apa target yang dicapai serta bagaimana userr menggunakannya.",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"YOVELLA JENY LIANASARI",
+    "Tanggal":"2026-02-26",
+    "Deskripsi Aktivitas":"Belajar mandiri dengan materi Business Model Canvas dan Lean Canvas. Pada materi ini memahami 9 elemen utama dalam Business Model Canvas (BMC) untuk menggambarkan model bisnis secara menyeluruh, serta mempelajari Lean Canvas yang berfokus pada identifikasi masalah, solusi, dan validasi ide pada tahap awal startup.",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"YOVELLA JENY LIANASARI",
+    "Tanggal":"2026-02-27",
+    "Deskripsi Aktivitas":"Belajar mandiri dengan mempelajari Business Model Inspirator, Competitor Analysis, Five Forces Model, dan SWOT Analysis dalam konteks UX. Dari materi tersebutsaya memahami bagaimana mencari inspirasi model bisnis yang berorientasi pada kebutuhan pengguna, menganalisis kompetitor untuk melihat kelebihan dan kekurangan pengalaman pengguna yang ditawarkan, memahami tingkat persaingan industri yang dapat memengaruhi strategi desain, serta menggunakan SWOT untuk mengevaluasi kekuatan dan peluang.",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"YOVELLA JENY LIANASARI",
+    "Tanggal":"2026-02-28",
+    "Deskripsi Aktivitas":"Libur",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"YOVELLA JENY LIANASARI",
+    "Tanggal":"2026-03-02",
+    "Deskripsi Aktivitas":"Membuat desain user persona dan user flow untuk aplikasi presensi karyawan",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"YOVELLA JENY LIANASARI",
+    "Tanggal":"2026-03-03",
+    "Deskripsi Aktivitas":"Riset mengenai aplikasi management trello, jira dan click up untuk project membuat aplikasi management dari sudut pandang ui\/ux",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"YOVELLA JENY LIANASARI",
+    "Tanggal":"2026-03-04",
+    "Deskripsi Aktivitas":"Melanjutkan riset mengenai aplikasi management",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"YOVELLA JENY LIANASARI",
+    "Tanggal":"2026-03-05",
+    "Deskripsi Aktivitas":"Melanjutkan Riset mengenai aplikasi management dari segi ui\/uxnya",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"HABIB FARHAN",
+    "Tanggal":"2026-02-09",
+    "Deskripsi Aktivitas":"Jam kerja di GII dari jam 08.00-16.00 Meet jam 11 siang (senin-jumat) Minggu 1 dan 2 belajar mandiri materi nanti akan di share di grup tele Mulai buat git lab untuk bisa saling terhubung Pembagian tim akan menyusul hari ini hanya perkenalan singkat tools yang di gunakan dan waktu kerja",
+    "Jam MASUK":"10:54:00",
+    "Jam KELUAR":"10:50:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"HABIB FARHAN",
+    "Tanggal":"2026-02-10",
+    "Deskripsi Aktivitas":"Hari ini belajar mandiri sesuai dengan materi yg diberikan GII sesuai divisi saya yaitu ui\/ux, juga pagi tadi masuk kelas matkul penjurusan",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"HABIB FARHAN",
+    "Tanggal":"2026-02-11",
+    "Deskripsi Aktivitas":"Hari ini saya belajar mandiri untuk divisi UI\/UX dengan materi wireframe. Saya mempelajari dasar-dasar wireframe serta fungsinya sebagai kerangka awal dalam perancangan tampilan aplikasi atau website sebelum masuk ke tahap desain visual.",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"HABIB FARHAN",
+    "Tanggal":"2026-02-12",
+    "Deskripsi Aktivitas":"Hari ini saya dan rekan 1 divisi (ui\/ux) belajar mandiri membuat desain uiux dari marketplace",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"HABIB FARHAN",
+    "Tanggal":"2026-02-13",
+    "Deskripsi Aktivitas":"Hari ini saya dan rekan 1 divisi UI UX belajar mandiri dengan melanjutkan latihan desain tampilan marketplace seperti sebelumnya",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"HABIB FARHAN",
+    "Tanggal":"2026-02-14",
+    "Deskripsi Aktivitas":"Libur",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"HABIB FARHAN",
+    "Tanggal":"2026-02-16",
+    "Deskripsi Aktivitas":"Tidak ada kegiatan (Cuti bersama tahun baru imlek)",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"HABIB FARHAN",
+    "Tanggal":"2026-02-17",
+    "Deskripsi Aktivitas":"Cuti bersama imlek",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"HABIB FARHAN",
+    "Tanggal":"2026-02-18",
+    "Deskripsi Aktivitas":"Hari ini belajar mandiri materi yg diberikan pihak GII yaitu human decision making dan behavior change strategies",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"HABIB FARHAN",
+    "Tanggal":"2026-02-19",
+    "Deskripsi Aktivitas":"Hari ini saya belajar mandiri materi Cheating dan Make or Change Habits dalam UX Design. Dari materi Cheating, saya memahami bahwa desain harus mempermudah pengguna dengan mengurangi hambatan dan usaha agar mereka lebih mudah menyelesaikan suatu tindakan. Sedangkan dari materi Make or Change Habits, saya mempelajari bagaimana desain dapat membantu membentuk atau mengubah kebiasaan pengguna melalui pemicu, tindakan, dan reward. Dari kedua materi tersebut, saya menyadari bahwa UX tidak hanya soal",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"HABIB FARHAN",
+    "Tanggal":"2026-02-20",
+    "Deskripsi Aktivitas":"Hari ini saya belajar mandiri mengenai materi roadmap yg diberikan GII yaiSupport Conscious Action dalam UX Design. Saya memahami bahwa konsep ini berfokus pada bagaimana desain dapat membantu pengguna mengambil tindakan secara sadar, bukan hanya karena kebiasaan atau dorongan otomatis. Saya mempelajari pentingnya memberikan informasi yang jelas, pengingat, serta elemen desain yang membantu pengguna berpikir sebelum melakukan suatu aksi, agar keputusan yang diambil lebih tepat dan sesuai tujuan",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"HABIB FARHAN",
+    "Tanggal":"2026-02-21",
+    "Deskripsi Aktivitas":"Hari ini Libur",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"HABIB FARHAN",
+    "Tanggal":"2026-02-23",
+    "Deskripsi Aktivitas":"Saya belajar mandiri tentang materi Educate & Encourage User. Saya memahami bahwa dalam UX, pengguna perlu diberikan edukasi yang jelas mengenai fitur atau alur penggunaan produk. Selain itu, desain juga harus mampu mendorong pengguna agar lebih percaya diri dalam mengambil tindakan. Saya mempelajari bagaimana penggunaan microcopy, notifikasi, dan onboarding dapat membantu pengguna memahami manfaat fitur serta meningkatkan engagement.",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"HABIB FARHAN",
+    "Tanggal":"2026-02-24",
+    "Deskripsi Aktivitas":"Hari ini saya belajar tentang Create User Personas. Saya memahami bahwa user persona digunakan untuk menggambarkan karakteristik target pengguna berdasarkan riset atau asumsi yang relevan. Saya mempelajari bagaimana menentukan kebutuhan, tujuan, serta masalah pengguna agar desain yang dibuat lebih terarah dan sesuai dengan target user.",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"HABIB FARHAN",
+    "Tanggal":"2026-02-25",
+    "Deskripsi Aktivitas":"Hari ini saya belajar mandiri mengenai Human Decision Making dalam UX Design. Saya memahami bagaimana pengguna mengambil keputusan saat menggunakan aplikasi serta faktor yang memengaruhi perilaku pengguna. Materi ini membantu saya memahami pentingnya desain yang sederhana dan mudah dipahami agar pengguna dapat mengambil keputusan dengan cepat.",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"HABIB FARHAN",
+    "Tanggal":"2026-02-26",
+    "Deskripsi Aktivitas":"Hari ini saya mempelajari Behavior Change Strategies. Saya memahami bagaimana desain dapat memengaruhi perubahan perilaku pengguna melalui fitur, tampilan, maupun alur penggunaan aplikasi. Saya belajar bahwa UX tidak hanya berfokus pada tampilan, tetapi juga bagaimana membantu pengguna mencapai tujuan mereka.",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"HABIB FARHAN",
+    "Tanggal":"2026-02-27",
+    "Deskripsi Aktivitas":"Hari ini saya belajar tentang User Stories. Saya memahami bahwa user stories digunakan untuk menggambarkan kebutuhan pengguna dari sudut pandang user sehingga memudahkan proses perancangan fitur dan pengembangan produk agar sesuai dengan kebutuhan pengguna.",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"HABIB FARHAN",
+    "Tanggal":"2026-02-28",
+    "Deskripsi Aktivitas":"Libur",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"HABIB FARHAN",
+    "Tanggal":"2026-03-02",
+    "Deskripsi Aktivitas":"Hari ini saya belajar mandiri mengenai Business Model Canvas. Saya mempelajari bagaimana sebuah produk memiliki model bisnis yang mencakup target pengguna, value produk, serta strategi yang digunakan agar produk dapat berjalan dengan baik.",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"HABIB FARHAN",
+    "Tanggal":"2026-03-03",
+    "Deskripsi Aktivitas":"Hari ini saya belajar tentang Competitor Analysis. Saya memahami pentingnya melakukan analisis terhadap produk kompetitor untuk mengetahui kelebihan dan kekurangan produk lain sebagai bahan evaluasi dalam merancang desain yang lebih baik.",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"HABIB FARHAN",
+    "Tanggal":"2026-03-04",
+    "Deskripsi Aktivitas":"Hari ini saya melakukan riset dari 3 web sebagai tugas dari GII",
+    "Jam MASUK":"08:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"ANDHIKA PRASETYO",
+    "Tanggal":"2026-02-09",
+    "Deskripsi Aktivitas":"Pembelajaran mandiri",
+    "Jam MASUK":"11:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"ANDHIKA PRASETYO",
+    "Tanggal":"2026-02-10",
+    "Deskripsi Aktivitas":"Pembelajaran Mandiri",
+    "Jam MASUK":"10:22:00",
+    "Jam KELUAR":"16:40:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"ANDHIKA PRASETYO",
+    "Tanggal":"2026-02-11",
+    "Deskripsi Aktivitas":"Pembelajaran Mandiri",
+    "Jam MASUK":"13:00:00",
+    "Jam KELUAR":"17:50:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"ANDHIKA PRASETYO",
+    "Tanggal":"2026-02-12",
+    "Deskripsi Aktivitas":"Pembelajaran Mnadiri",
+    "Jam MASUK":"09:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"ANDHIKA PRASETYO",
+    "Tanggal":"2026-02-13",
+    "Deskripsi Aktivitas":"Pembelajaran Mandiri",
+    "Jam MASUK":"09:30:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"ANDHIKA PRASETYO",
+    "Tanggal":"2026-02-14",
+    "Deskripsi Aktivitas":"Libur",
+    "Jam MASUK":"09:30:00",
+    "Jam KELUAR":"17:30:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"ANDHIKA PRASETYO",
+    "Tanggal":"2026-02-16",
+    "Deskripsi Aktivitas":"Libur Nasional",
+    "Jam MASUK":"09:30:00",
+    "Jam KELUAR":"17:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"ANDHIKA PRASETYO",
+    "Tanggal":"2026-02-17",
+    "Deskripsi Aktivitas":"Libur Nasional",
+    "Jam MASUK":"09:30:00",
+    "Jam KELUAR":"17:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"ANDHIKA PRASETYO",
+    "Tanggal":"2026-02-18",
+    "Deskripsi Aktivitas":"Pembelajaran Mandiri",
+    "Jam MASUK":"09:30:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"ANDHIKA PRASETYO",
+    "Tanggal":"2026-02-19",
+    "Deskripsi Aktivitas":"Pembelajaran Mandiri",
+    "Jam MASUK":"09:30:00",
+    "Jam KELUAR":"17:30:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"ANDHIKA PRASETYO",
+    "Tanggal":"2026-02-20",
+    "Deskripsi Aktivitas":"Pembelajaran Mandiri",
+    "Jam MASUK":"09:30:00",
+    "Jam KELUAR":"17:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"ANDHIKA PRASETYO",
+    "Tanggal":"2026-02-21",
+    "Deskripsi Aktivitas":"Libur",
+    "Jam MASUK":"00:00:00",
+    "Jam KELUAR":"00:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"ANDHIKA PRASETYO",
+    "Tanggal":"2026-02-23",
+    "Deskripsi Aktivitas":"Pembelajaran Mandiri",
+    "Jam MASUK":"09:00:00",
+    "Jam KELUAR":"17:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"ANDHIKA PRASETYO",
+    "Tanggal":"2026-02-24",
+    "Deskripsi Aktivitas":"Pembelajaran Mandiri",
+    "Jam MASUK":"09:00:00",
+    "Jam KELUAR":"17:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"ANDHIKA PRASETYO",
+    "Tanggal":"2026-02-25",
+    "Deskripsi Aktivitas":"Pembelajaran Mandiri",
+    "Jam MASUK":"09:00:00",
+    "Jam KELUAR":"17:30:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"ANDHIKA PRASETYO",
+    "Tanggal":"2026-02-26",
+    "Deskripsi Aktivitas":"Pembelajaran Mandiri",
+    "Jam MASUK":"09:00:00",
+    "Jam KELUAR":"17:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"FARDILA BINTANG ADINATA",
+    "Tanggal":"2026-02-09",
+    "Deskripsi Aktivitas":"Belajar Mandiri",
+    "Jam MASUK":"09:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"FARDILA BINTANG ADINATA",
+    "Tanggal":"2026-02-10",
+    "Deskripsi Aktivitas":"Belajar Mandiri",
+    "Jam MASUK":"09:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"FARDILA BINTANG ADINATA",
+    "Tanggal":"2026-02-11",
+    "Deskripsi Aktivitas":"Belajar Mandiri (Nuxt.JS)",
+    "Jam MASUK":"09:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"FARDILA BINTANG ADINATA",
+    "Tanggal":"2026-02-12",
+    "Deskripsi Aktivitas":"Belajar Mandiri (Nuxt.JS & CSS)",
+    "Jam MASUK":"09:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"FARDILA BINTANG ADINATA",
+    "Tanggal":"2026-02-13",
+    "Deskripsi Aktivitas":"Belajar Mandiri (Hoppscotch)",
+    "Jam MASUK":"09:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"FARDILA BINTANG ADINATA",
+    "Tanggal":"2026-02-14",
+    "Deskripsi Aktivitas":"Belajar Mandiri (Nuxt.JS & CSS)",
+    "Jam MASUK":"09:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"FARDILA BINTANG ADINATA",
+    "Tanggal":"2026-02-16",
+    "Deskripsi Aktivitas":"Belajar Mandiri (Nuxt.JS, CSS, Git)",
+    "Jam MASUK":"09:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"FARDILA BINTANG ADINATA",
+    "Tanggal":"2026-02-17",
+    "Deskripsi Aktivitas":"Belajar Mandiri (Nuxt.JS, CSS, Git)",
+    "Jam MASUK":"09:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"FARDILA BINTANG ADINATA",
+    "Tanggal":"2026-02-18",
+    "Deskripsi Aktivitas":"Belajar Mandiri (Nuxt.JS, CSS, Git)",
+    "Jam MASUK":"09:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"FARDILA BINTANG ADINATA",
+    "Tanggal":"2026-02-19",
+    "Deskripsi Aktivitas":"Belajar Mandiri",
+    "Jam MASUK":"09:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"FARDILA BINTANG ADINATA",
+    "Tanggal":"2026-02-20",
+    "Deskripsi Aktivitas":"Belajar Mandiri",
+    "Jam MASUK":"09:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"FARDILA BINTANG ADINATA",
+    "Tanggal":"2026-02-21",
+    "Deskripsi Aktivitas":"Belajar Mandiri",
+    "Jam MASUK":"09:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"FARDILA BINTANG ADINATA",
+    "Tanggal":"2026-02-23",
+    "Deskripsi Aktivitas":"Belajar Mandiri",
+    "Jam MASUK":"09:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"FARDILA BINTANG ADINATA",
+    "Tanggal":"2026-02-24",
+    "Deskripsi Aktivitas":"Belajar Mandiri",
+    "Jam MASUK":"09:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"FARDILA BINTANG ADINATA",
+    "Tanggal":"2026-02-25",
+    "Deskripsi Aktivitas":"Belajar Mandiri",
+    "Jam MASUK":"09:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"FARDILA BINTANG ADINATA",
+    "Tanggal":"2026-02-26",
+    "Deskripsi Aktivitas":"Belajar Mandiri",
+    "Jam MASUK":"09:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"FARDILA BINTANG ADINATA",
+    "Tanggal":"2026-02-27",
+    "Deskripsi Aktivitas":"Belajar Mandiri",
+    "Jam MASUK":"09:00:00",
+    "Jam KELUAR":"16:00:00"
+  },
+  {
+    "No.":null,
+    "NAMA":"FARDILA BINTANG ADINATA",
+    "Tanggal":"2026-02-28",
+    "Deskripsi Aktivitas":"Belajar Mandiri",
+    "Jam MASUK":"09:00:00",
+    "Jam KELUAR":"16:00:00"
+  }
+]

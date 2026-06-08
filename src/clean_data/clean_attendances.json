@@ -1,0 +1,758 @@
+[
+  {
+    "ID_Karyawan":"TK",
+    "Role":"Customer Support",
+    "Date":"2026-02-02",
+    "check_in_time":"08:02:00",
+    "check_out_time":"17:00:00",
+    "task_status":"Done",
+    "work_summary":"Follow up customer cloudcare & ticket resolution."
+  },
+  {
+    "ID_Karyawan":"TR",
+    "Role":"CTO",
+    "Date":"2026-02-02",
+    "check_in_time":"07:55:00",
+    "check_out_time":"17:15:00",
+    "task_status":"Done",
+    "work_summary":"Review system architecture & monthly tech budget."
+  },
+  {
+    "ID_Karyawan":"AAL",
+    "Role":"COO",
+    "Date":"2026-02-02",
+    "check_in_time":"08:10:00",
+    "check_out_time":"17:30:00",
+    "task_status":"In Progress",
+    "work_summary":"Optimizing operational workflow & vendor meeting."
+  },
+  {
+    "ID_Karyawan":"AHN",
+    "Role":"Project Manager",
+    "Date":"2026-02-02",
+    "check_in_time":"08:05:00",
+    "check_out_time":"16:45:00",
+    "task_status":"Done",
+    "work_summary":"Sprint planning & stakeholder progress report."
+  },
+  {
+    "ID_Karyawan":"AS",
+    "Role":"Web Developer",
+    "Date":"2026-02-02",
+    "check_in_time":"07:58:00",
+    "check_out_time":"16:30:00",
+    "task_status":"Done",
+    "work_summary":"Bug fixing on landing page & CSS optimization."
+  },
+  {
+    "ID_Karyawan":"MNF",
+    "Role":"Web Developer",
+    "Date":"2026-02-02",
+    "check_in_time":"08:15:00",
+    "check_out_time":"17:10:00",
+    "task_status":"In Progress",
+    "work_summary":"Developing API integration for payment gateway."
+  },
+  {
+    "ID_Karyawan":"TS",
+    "Role":"Web Developer",
+    "Date":"2026-02-02",
+    "check_in_time":"08:00:00",
+    "check_out_time":"16:50:00",
+    "task_status":"Done",
+    "work_summary":"Deploying hotfix for user dashboard."
+  },
+  {
+    "ID_Karyawan":"JIS",
+    "Role":"Finance",
+    "Date":"2026-02-02",
+    "check_in_time":"08:03:00",
+    "check_out_time":"16:15:00",
+    "task_status":"Done",
+    "work_summary":"Processing payroll & verifying tax invoices."
+  },
+  {
+    "ID_Karyawan":"FR",
+    "Role":"Project Manager",
+    "Date":"2026-02-02",
+    "check_in_time":"10:30:00",
+    "check_out_time":"17:30:00",
+    "task_status":"In Progress",
+    "work_summary":"Izin Pagi - Monitoring project timeline & QA check."
+  },
+  {
+    "ID_Karyawan":"SD",
+    "Role":"Mobile Developer",
+    "Date":"2026-02-02",
+    "check_in_time":"08:12:00",
+    "check_out_time":"17:05:00",
+    "task_status":"Done",
+    "work_summary":"Updating Gradle & fixing UI overflow in Android."
+  },
+  {
+    "ID_Karyawan":"FRP",
+    "Role":"Web Developer",
+    "Date":"2026-02-02",
+    "check_in_time":"07:50:00",
+    "check_out_time":"16:05:00",
+    "task_status":"Done",
+    "work_summary":"Database indexing & clean up unused assets."
+  },
+  {
+    "ID_Karyawan":"IGN",
+    "Role":"Web Developer",
+    "Date":"2026-02-02",
+    "check_in_time":"08:07:00",
+    "check_out_time":"17:20:00",
+    "task_status":"In Progress",
+    "work_summary":"Refactoring authentication module."
+  },
+  {
+    "ID_Karyawan":"TK",
+    "Role":"Customer Support",
+    "Date":"2026-02-03",
+    "check_in_time":"08:05:00",
+    "check_out_time":"17:10:00",
+    "task_status":"Done",
+    "work_summary":"Handling email inquiries & complaints."
+  },
+  {
+    "ID_Karyawan":"TR",
+    "Role":"CTO",
+    "Date":"2026-02-03",
+    "check_in_time":"07:55:00",
+    "check_out_time":"17:25:00",
+    "task_status":"Done",
+    "work_summary":"Reviewing tech stack for Q2."
+  },
+  {
+    "ID_Karyawan":"AAL",
+    "Role":"COO",
+    "Date":"2026-02-03",
+    "check_in_time":"09:45:00",
+    "check_out_time":"17:30:00",
+    "task_status":"Done",
+    "work_summary":"Izin Terlambat - Operations sync."
+  },
+  {
+    "ID_Karyawan":"AHN",
+    "Role":"Project Manager",
+    "Date":"2026-02-03",
+    "check_in_time":"08:02:00",
+    "check_out_time":"16:45:00",
+    "task_status":"Done",
+    "work_summary":"Sprint planning meeting."
+  },
+  {
+    "ID_Karyawan":"AS",
+    "Role":"Web Developer",
+    "Date":"2026-02-03",
+    "check_in_time":"08:10:00",
+    "check_out_time":"17:00:00",
+    "task_status":"Done",
+    "work_summary":"Fixing CSS layout issues."
+  },
+  {
+    "ID_Karyawan":"MNF",
+    "Role":"Web Developer",
+    "Date":"2026-02-03",
+    "check_in_time":"08:15:00",
+    "check_out_time":"17:15:00",
+    "task_status":"In Progress",
+    "work_summary":"API Integration with payment gateway."
+  },
+  {
+    "ID_Karyawan":"TS",
+    "Role":"Web Developer",
+    "Date":"2026-02-03",
+    "check_in_time":"07:58:00",
+    "check_out_time":"16:30:00",
+    "task_status":"Done",
+    "work_summary":"Bug fixing on user login."
+  },
+  {
+    "ID_Karyawan":"JIS",
+    "Role":"Finance",
+    "Date":"2026-02-03",
+    "check_in_time":"08:04:00",
+    "check_out_time":"16:15:00",
+    "task_status":"Done",
+    "work_summary":"Monthly budget reconciliation."
+  },
+  {
+    "ID_Karyawan":"FR",
+    "Role":"Project Manager",
+    "Date":"2026-02-03",
+    "check_in_time":"08:07:00",
+    "check_out_time":"17:05:00",
+    "task_status":"Done",
+    "work_summary":"Internal progress report."
+  },
+  {
+    "ID_Karyawan":"SD",
+    "Role":"Mobile Developer",
+    "Date":"2026-02-03",
+    "check_in_time":"08:12:00",
+    "check_out_time":"17:20:00",
+    "task_status":"In Progress",
+    "work_summary":"Flutter widget optimization."
+  },
+  {
+    "ID_Karyawan":"FRP",
+    "Role":"Web Developer",
+    "Date":"2026-02-03",
+    "check_in_time":"07:50:00",
+    "check_out_time":"16:00:00",
+    "task_status":"Done",
+    "work_summary":"Documentation update."
+  },
+  {
+    "ID_Karyawan":"IGN",
+    "Role":"Web Developer",
+    "Date":"2026-02-03",
+    "check_in_time":"08:03:00",
+    "check_out_time":"17:10:00",
+    "task_status":"Done",
+    "work_summary":"Database cleanup."
+  },
+  {
+    "ID_Karyawan":"TK",
+    "Role":"Customer Support",
+    "Date":"2026-02-04",
+    "check_in_time":"08:05:00",
+    "check_out_time":"16:45:00",
+    "task_status":"Done",
+    "work_summary":"Handling ticket escalated from night shift."
+  },
+  {
+    "ID_Karyawan":"TR",
+    "Role":"CTO",
+    "Date":"2026-02-04",
+    "check_in_time":"07:50:00",
+    "check_out_time":"17:10:00",
+    "task_status":"Done",
+    "work_summary":"Quarterly technology roadmap review."
+  },
+  {
+    "ID_Karyawan":"AAL",
+    "Role":"COO",
+    "Date":"2026-02-04",
+    "check_in_time":"08:15:00",
+    "check_out_time":"17:20:00",
+    "task_status":"Done",
+    "work_summary":"Monthly operational budget evaluation."
+  },
+  {
+    "ID_Karyawan":"AHN",
+    "Role":"Project Manager",
+    "Date":"2026-02-04",
+    "check_in_time":"10:15:00",
+    "check_out_time":"17:30:00",
+    "task_status":"In Progress",
+    "work_summary":"Izin Terlambat - Monitoring project timeline."
+  },
+  {
+    "ID_Karyawan":"AS",
+    "Role":"Web Developer",
+    "Date":"2026-02-04",
+    "check_in_time":"08:02:00",
+    "check_out_time":"16:55:00",
+    "task_status":"Done",
+    "work_summary":"CSS refactoring for mobile responsiveness."
+  },
+  {
+    "ID_Karyawan":"MNF",
+    "Role":"Web Developer",
+    "Date":"2026-02-04",
+    "check_in_time":"08:10:00",
+    "check_out_time":"17:05:00",
+    "task_status":"In Progress",
+    "work_summary":"Developing secure API for user authentication."
+  },
+  {
+    "ID_Karyawan":"TS",
+    "Role":"Web Developer",
+    "Date":"2026-02-04",
+    "check_in_time":"07:58:00",
+    "check_out_time":"16:30:00",
+    "task_status":"Done",
+    "work_summary":"Fixed navigation bar bug on landing page."
+  },
+  {
+    "ID_Karyawan":"JIS",
+    "Role":"Finance",
+    "Date":"2026-02-04",
+    "check_in_time":"08:03:00",
+    "check_out_time":"16:15:00",
+    "task_status":"Done",
+    "work_summary":"Processing vendor invoices and tax files."
+  },
+  {
+    "ID_Karyawan":"FR",
+    "Role":"Project Manager",
+    "Date":"2026-02-04",
+    "check_in_time":"08:07:00",
+    "check_out_time":"17:00:00",
+    "task_status":"Done",
+    "work_summary":"Internal team sync & resource allocation."
+  },
+  {
+    "ID_Karyawan":"SD",
+    "Role":"Mobile Developer",
+    "Date":"2026-02-04",
+    "check_in_time":"08:12:00",
+    "check_out_time":"17:15:00",
+    "task_status":"In Progress",
+    "work_summary":"Debugging memory leaks on Android build."
+  },
+  {
+    "ID_Karyawan":"FRP",
+    "Role":"Web Developer",
+    "Date":"2026-02-04",
+    "check_in_time":"07:55:00",
+    "check_out_time":"16:40:00",
+    "task_status":"Done",
+    "work_summary":"Database query optimization."
+  },
+  {
+    "ID_Karyawan":"IGN",
+    "Role":"Web Developer",
+    "Date":"2026-02-04",
+    "check_in_time":"08:08:00",
+    "check_out_time":"17:10:00",
+    "task_status":"Done",
+    "work_summary":"Integrating third-party analytics SDK."
+  },
+  {
+    "ID_Karyawan":"TK",
+    "Role":"Customer Support",
+    "Date":"2026-02-05",
+    "check_in_time":"08:02:00",
+    "check_out_time":"16:50:00",
+    "task_status":"Done",
+    "work_summary":"Resolving billing issues and customer refunds."
+  },
+  {
+    "ID_Karyawan":"TR",
+    "Role":"CTO",
+    "Date":"2026-02-05",
+    "check_in_time":"08:00:00",
+    "check_out_time":"17:20:00",
+    "task_status":"Done",
+    "work_summary":"High-level meeting with external security audit."
+  },
+  {
+    "ID_Karyawan":"AAL",
+    "Role":"COO",
+    "Date":"2026-02-05",
+    "check_in_time":"07:55:00",
+    "check_out_time":"17:15:00",
+    "task_status":"Done",
+    "work_summary":"Drafting new office safety policy & guidelines."
+  },
+  {
+    "ID_Karyawan":"AHN",
+    "Role":"Project Manager",
+    "Date":"2026-02-05",
+    "check_in_time":"08:05:00",
+    "check_out_time":"17:00:00",
+    "task_status":"Done",
+    "work_summary":"Sprint Retrospective meeting with dev team."
+  },
+  {
+    "ID_Karyawan":"AS",
+    "Role":"Web Developer",
+    "Date":"2026-02-05",
+    "check_in_time":"09:45:00",
+    "check_out_time":"17:30:00",
+    "task_status":"Done",
+    "work_summary":"Izin Terlambat - Refactoring header component."
+  },
+  {
+    "ID_Karyawan":"MNF",
+    "Role":"Web Developer",
+    "Date":"2026-02-05",
+    "check_in_time":"08:12:00",
+    "check_out_time":"17:10:00",
+    "task_status":"In Progress",
+    "work_summary":"Integrating Google Map API for tracking."
+  },
+  {
+    "ID_Karyawan":"TS",
+    "Role":"Web Developer",
+    "Date":"2026-02-05",
+    "check_in_time":"08:07:00",
+    "check_out_time":"16:45:00",
+    "task_status":"Done",
+    "work_summary":"Cleaning up unused assets and minifying CSS."
+  },
+  {
+    "ID_Karyawan":"JIS",
+    "Role":"Finance",
+    "Date":"2026-02-05",
+    "check_in_time":"08:03:00",
+    "check_out_time":"16:30:00",
+    "task_status":"Done",
+    "work_summary":"Reconciling petty cash and bank statements."
+  },
+  {
+    "ID_Karyawan":"FR",
+    "Role":"Project Manager",
+    "Date":"2026-02-05",
+    "check_in_time":"08:10:00",
+    "check_out_time":"17:05:00",
+    "task_status":"Done",
+    "work_summary":"Updating documentation for upcoming release."
+  },
+  {
+    "ID_Karyawan":"SD",
+    "Role":"Mobile Developer",
+    "Date":"2026-02-05",
+    "check_in_time":"07:58:00",
+    "check_out_time":"17:15:00",
+    "task_status":"In Progress",
+    "work_summary":"Implementing Push Notification for iOS."
+  },
+  {
+    "ID_Karyawan":"FRP",
+    "Role":"Web Developer",
+    "Date":"2026-02-05",
+    "check_in_time":"08:15:00",
+    "check_out_time":"17:20:00",
+    "task_status":"Done",
+    "work_summary":"Hotfix: Fixing broken links on footer."
+  },
+  {
+    "ID_Karyawan":"IGN",
+    "Role":"Web Developer",
+    "Date":"2026-02-05",
+    "check_in_time":"08:01:00",
+    "check_out_time":"16:55:00",
+    "task_status":"Done",
+    "work_summary":"Load testing for staging server."
+  },
+  {
+    "ID_Karyawan":"TK",
+    "Role":"Customer Support",
+    "Date":"2026-02-06",
+    "check_in_time":"08:00:00",
+    "check_out_time":"16:10:00",
+    "task_status":"Done",
+    "work_summary":"Weekly customer satisfaction survey report."
+  },
+  {
+    "ID_Karyawan":"TR",
+    "Role":"CTO",
+    "Date":"2026-02-06",
+    "check_in_time":"08:05:00",
+    "check_out_time":"17:00:00",
+    "task_status":"Done",
+    "work_summary":"Final check for weekend server maintenance."
+  },
+  {
+    "ID_Karyawan":"AAL",
+    "Role":"COO",
+    "Date":"2026-02-06",
+    "check_in_time":"07:50:00",
+    "check_out_time":"16:30:00",
+    "task_status":"Done",
+    "work_summary":"Weekly management sync & KPI review."
+  },
+  {
+    "ID_Karyawan":"AHN",
+    "Role":"Project Manager",
+    "Date":"2026-02-06",
+    "check_in_time":"08:10:00",
+    "check_out_time":"16:20:00",
+    "task_status":"Done",
+    "work_summary":"Preparing task backlog for next Monday."
+  },
+  {
+    "ID_Karyawan":"AS",
+    "Role":"Web Developer",
+    "Date":"2026-02-06",
+    "check_in_time":"08:03:00",
+    "check_out_time":"16:45:00",
+    "task_status":"Done",
+    "work_summary":"Finalizing dark mode UI adjustments."
+  },
+  {
+    "ID_Karyawan":"MNF",
+    "Role":"Web Developer",
+    "Date":"2026-02-06",
+    "check_in_time":"10:00:00",
+    "check_out_time":"17:30:00",
+    "task_status":"In Progress",
+    "work_summary":"Izin Terlambat - Debugging API endpoint."
+  },
+  {
+    "ID_Karyawan":"TS",
+    "Role":"Web Developer",
+    "Date":"2026-02-06",
+    "check_in_time":"08:07:00",
+    "check_out_time":"16:15:00",
+    "task_status":"Done",
+    "work_summary":"Testing form validation on checkout page."
+  },
+  {
+    "ID_Karyawan":"JIS",
+    "Role":"Finance",
+    "Date":"2026-02-06",
+    "check_in_time":"08:02:00",
+    "check_out_time":"16:00:00",
+    "task_status":"Done",
+    "work_summary":"Preparing salary slip distribution draft."
+  },
+  {
+    "ID_Karyawan":"FR",
+    "Role":"Project Manager",
+    "Date":"2026-02-06",
+    "check_in_time":"08:15:00",
+    "check_out_time":"16:50:00",
+    "task_status":"Done",
+    "work_summary":"Reviewing QA feedback on staging."
+  },
+  {
+    "ID_Karyawan":"SD",
+    "Role":"Mobile Developer",
+    "Date":"2026-02-06",
+    "check_in_time":"07:55:00",
+    "check_out_time":"16:10:00",
+    "task_status":"Done",
+    "work_summary":"Updating Gradle and Firebase dependencies."
+  },
+  {
+    "ID_Karyawan":"FRP",
+    "Role":"Web Developer",
+    "Date":"2026-02-06",
+    "check_in_time":"08:08:00",
+    "check_out_time":"16:35:00",
+    "task_status":"Done",
+    "work_summary":"Optimizing image loading for home page."
+  },
+  {
+    "ID_Karyawan":"IGN",
+    "Role":"Web Developer",
+    "Date":"2026-02-06",
+    "check_in_time":"08:12:00",
+    "check_out_time":"16:25:00",
+    "task_status":"In Progress",
+    "work_summary":"Researching new caching strategy."
+  },
+  {
+    "ID_Karyawan":"TK",
+    "Role":"Customer Support",
+    "Date":"2026-02-09",
+    "check_in_time":"08:05:00",
+    "check_out_time":"17:15:00",
+    "task_status":"Done",
+    "work_summary":"Handling Monday morning ticket surge."
+  },
+  {
+    "ID_Karyawan":"TR",
+    "Role":"CTO",
+    "Date":"2026-02-09",
+    "check_in_time":"07:55:00",
+    "check_out_time":"17:40:00",
+    "task_status":"Done",
+    "work_summary":"Reviewing server logs from weekend."
+  },
+  {
+    "ID_Karyawan":"AAL",
+    "Role":"COO",
+    "Date":"2026-02-09",
+    "check_in_time":"08:10:00",
+    "check_out_time":"17:20:00",
+    "task_status":"Done",
+    "work_summary":"Weekly department heads coordination."
+  },
+  {
+    "ID_Karyawan":"AHN",
+    "Role":"Project Manager",
+    "Date":"2026-02-09",
+    "check_in_time":"08:00:00",
+    "check_out_time":"17:05:00",
+    "task_status":"Done",
+    "work_summary":"Kick-off meeting for Sprint #4."
+  },
+  {
+    "ID_Karyawan":"AS",
+    "Role":"Web Developer",
+    "Date":"2026-02-09",
+    "check_in_time":"08:15:00",
+    "check_out_time":"17:10:00",
+    "task_status":"In Progress",
+    "work_summary":"Implementing new hero section on web."
+  },
+  {
+    "ID_Karyawan":"MNF",
+    "Role":"Web Developer",
+    "Date":"2026-02-09",
+    "check_in_time":"08:03:00",
+    "check_out_time":"16:55:00",
+    "task_status":"Done",
+    "work_summary":"Fixed middleware authentication error."
+  },
+  {
+    "ID_Karyawan":"TS",
+    "Role":"Web Developer",
+    "Date":"2026-02-09",
+    "check_in_time":"10:30:00",
+    "check_out_time":"17:45:00",
+    "task_status":"Done",
+    "work_summary":"Izin Terlambat - Deploying hotfix patch."
+  },
+  {
+    "ID_Karyawan":"JIS",
+    "Role":"Finance",
+    "Date":"2026-02-09",
+    "check_in_time":"08:07:00",
+    "check_out_time":"16:30:00",
+    "task_status":"Done",
+    "work_summary":"Verifying reimbursement requests."
+  },
+  {
+    "ID_Karyawan":"FR",
+    "Role":"Project Manager",
+    "Date":"2026-02-09",
+    "check_in_time":"08:12:00",
+    "check_out_time":"17:00:00",
+    "task_status":"Done",
+    "work_summary":"Updating project GANTT chart."
+  },
+  {
+    "ID_Karyawan":"SD",
+    "Role":"Mobile Developer",
+    "Date":"2026-02-09",
+    "check_in_time":"07:58:00",
+    "check_out_time":"17:15:00",
+    "task_status":"In Progress",
+    "work_summary":"Feature: User profile image upload."
+  },
+  {
+    "ID_Karyawan":"FRP",
+    "Role":"Web Developer",
+    "Date":"2026-02-09",
+    "check_in_time":"08:05:00",
+    "check_out_time":"16:45:00",
+    "task_status":"Done",
+    "work_summary":"Cleaning up unused CSS classes."
+  },
+  {
+    "ID_Karyawan":"IGN",
+    "Role":"Web Developer",
+    "Date":"2026-02-09",
+    "check_in_time":"08:02:00",
+    "check_out_time":"17:00:00",
+    "task_status":"Done",
+    "work_summary":"Database migration for user roles."
+  },
+  {
+    "ID_Karyawan":"TK",
+    "Role":"Customer Support",
+    "Date":"2026-02-10",
+    "check_in_time":"08:03:00",
+    "check_out_time":"17:00:00",
+    "task_status":"Done",
+    "work_summary":"Customer feedback analysis for Cloudcare."
+  },
+  {
+    "ID_Karyawan":"TR",
+    "Role":"CTO",
+    "Date":"2026-02-10",
+    "check_in_time":"08:00:00",
+    "check_out_time":"17:15:00",
+    "task_status":"Done",
+    "work_summary":"Cloud infrastructure scaling strategy."
+  },
+  {
+    "ID_Karyawan":"AAL",
+    "Role":"COO",
+    "Date":"2026-02-10",
+    "check_in_time":"07:55:00",
+    "check_out_time":"17:30:00",
+    "task_status":"Done",
+    "work_summary":"Meeting with legal regarding vendor contracts."
+  },
+  {
+    "ID_Karyawan":"AHN",
+    "Role":"Project Manager",
+    "Date":"2026-02-10",
+    "check_in_time":"08:10:00",
+    "check_out_time":"17:00:00",
+    "task_status":"Done",
+    "work_summary":"Monitoring developer velocity for current sprint."
+  },
+  {
+    "ID_Karyawan":"AS",
+    "Role":"Web Developer",
+    "Date":"2026-02-10",
+    "check_in_time":"08:05:00",
+    "check_out_time":"16:50:00",
+    "task_status":"Done",
+    "work_summary":"Finishing landing page animation."
+  },
+  {
+    "ID_Karyawan":"MNF",
+    "Role":"Web Developer",
+    "Date":"2026-02-10",
+    "check_in_time":"08:12:00",
+    "check_out_time":"17:10:00",
+    "task_status":"In Progress",
+    "work_summary":"Refactoring user database schema."
+  },
+  {
+    "ID_Karyawan":"TS",
+    "Role":"Web Developer",
+    "Date":"2026-02-10",
+    "check_in_time":"08:08:00",
+    "check_out_time":"16:55:00",
+    "task_status":"Done",
+    "work_summary":"Resolving cross-browser compatibility issues."
+  },
+  {
+    "ID_Karyawan":"JIS",
+    "Role":"Finance",
+    "Date":"2026-02-10",
+    "check_in_time":"09:45:00",
+    "check_out_time":"17:15:00",
+    "task_status":"Done",
+    "work_summary":"Izin Terlambat - Bank reconciliation task."
+  },
+  {
+    "ID_Karyawan":"FR",
+    "Role":"Project Manager",
+    "Date":"2026-02-10",
+    "check_in_time":"08:02:00",
+    "check_out_time":"17:05:00",
+    "task_status":"Done",
+    "work_summary":"Client communication & feature scope review."
+  },
+  {
+    "ID_Karyawan":"SD",
+    "Role":"Mobile Developer",
+    "Date":"2026-02-10",
+    "check_in_time":"08:15:00",
+    "check_out_time":"17:20:00",
+    "task_status":"In Progress",
+    "work_summary":"Enhancing offline mode for Mobile App."
+  },
+  {
+    "ID_Karyawan":"FRP",
+    "Role":"Web Developer",
+    "Date":"2026-02-10",
+    "check_in_time":"07:58:00",
+    "check_out_time":"16:45:00",
+    "task_status":"Done",
+    "work_summary":"Optimizing SVG assets for web performance."
+  },
+  {
+    "ID_Karyawan":"IGN",
+    "Role":"Web Developer",
+    "Date":"2026-02-10",
+    "check_in_time":"08:07:00",
+    "check_out_time":"17:10:00",
+    "task_status":"Done",
+    "work_summary":"Setting up automated unit testing script."
+  }
+]
