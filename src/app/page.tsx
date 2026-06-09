@@ -23,12 +23,14 @@ export default function DashboardPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [expandedUser, setExpandedUser] = useState<string | null>(null);
   
+  // State penampung data lokal (Aman dari crash SSR Vercel)
   const [addedUsers, setAddedUsers] = useState<any[]>([]);
   const [personalLogs, setPersonalLogs] = useState<any[]>([]);
   
   const [newUserData, setNewUserData] = useState({ id: '', name: '', type: 'STAFF' });
   const [newActivity, setNewActivity] = useState({ date: new Date().toISOString().split('T')[0], work: '', status: 'Done', taskLink: '' });
 
+  // 1. PENGUNCI DATA: Ambil data dari localStorage begitu halaman selesai dimuat di browser
   useEffect(() => {
     const timer = setInterval(() => setCurrentTime(new Date()), 1000);
     
@@ -55,9 +57,11 @@ export default function DashboardPage() {
     return () => clearInterval(timer);
   }, []);
 
+  // 2. DATABASE GABUNGAN (File JSON Statis + State React)
   const masterUserDatabase = useMemo(() => {
     const users = new Map();
     
+    // Olah data profiles bawaan file JSON
     profilesData.forEach((p: any) => {
       const id = (p.ID_Nama || p.ID_Karyawan || p.id_nama)?.toString().toUpperCase().trim();
       if (id) {
@@ -70,6 +74,7 @@ export default function DashboardPage() {
       }
     });
     
+    // Olah data logbook pemagang bawaan file JSON
     logbookData.forEach((l: any) => {
       const name = l.NAMA?.toUpperCase().trim();
       if (name && !users.has(name)) {
@@ -82,6 +87,7 @@ export default function DashboardPage() {
       }
     });
     
+    // Gabungkan data user baru dari Admin yang tersimpan di state
     addedUsers.forEach(u => {
       const cleanId = u.idNama?.toUpperCase().trim();
       if (cleanId) {
@@ -92,12 +98,14 @@ export default function DashboardPage() {
     return users;
   }, [addedUsers]);
 
+  // 3. FUNGSI TAMBAH USER BARU (Oleh Admin)
   const handleAddNewUser = (e: React.FormEvent) => {
     e.preventDefault();
     if (newUserData.id && newUserData.name) {
       const cleanId = newUserData.id.trim().toUpperCase();
       const cleanName = newUserData.name.trim().toUpperCase();
 
+      // Cek duplikasi ID agar database lokal tidak korup
       if (masterUserDatabase.has(cleanId)) {
         alert(`ID atau Nama "${cleanId}" sudah terdaftar di sistem!`);
         return;
@@ -121,6 +129,7 @@ export default function DashboardPage() {
     }
   };
 
+  // 4. FUNGSI TAMBAH AKTIVITAS HARIAN
   const handleAddActivity = (e: React.FormEvent) => {
     e.preventDefault();
     if (newActivity.work && currentUser) {
@@ -135,11 +144,13 @@ export default function DashboardPage() {
     }
   };
 
+  // 5. PINTU OTENTIKASI LOGIN (VERSI AMAN UNTUK PRODUCTION VERCEL)
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     const input = loginName.trim().toUpperCase();
     const typedPassword = password.trim().toLowerCase();
 
+    // Jalur 1: Login Admin Bawaan
     if (selectedRole === 'ADMIN' && input === 'ADMIN' && typedPassword === 'admin123') {
       setCurrentUser({ fullName: 'GAMA ADMINISTRATOR', type: 'ADMIN', position: 'System Controller' });
       setIsLoggedIn(true);
@@ -147,12 +158,15 @@ export default function DashboardPage() {
       return;
     }
 
+    // Jalur 2: Cari di dataset Map (File JSON bawaan)
     let found = masterUserDatabase.get(input);
 
+    // Jalur 3: Jika tidak ketemu di Map, cari langsung ke dalam state React
     if (!found) {
       found = addedUsers.find((u: any) => u.idNama?.toUpperCase().trim() === input);
     }
 
+    // Jalur 4: JALUR PENYELAMAT VERCEL (Tembus langsung bongkar localStorage mentah saat diklik)
     if (!found && typeof window !== 'undefined') {
       const savedUsersRaw = localStorage.getItem('gama_added_users');
       if (savedUsersRaw) {
@@ -168,16 +182,13 @@ export default function DashboardPage() {
       }
     }
 
+    // Validasi Password jika data User ditemukan di salah satu jalur diatas
     if (found) {
       const passFromId = (found.idNama || "").split(' ')[0].toLowerCase() + "123";
       const passFromName = (found.fullName || "").split(' ')[0].toLowerCase() + "123";
       
-      if (
-        typedPassword === passFromId || 
-        typedPassword === passFromName || 
-        typedPassword === "gama123" ||
-        typedPassword === "123456"
-      ) {
+      // Bersih dari bypass password gama123 / 123456
+      if (typedPassword === passFromId || typedPassword === passFromName) {
         setCurrentUser(found);
         setIsLoggedIn(true);
         setError('');
@@ -188,6 +199,7 @@ export default function DashboardPage() {
     setError('Kredensial tidak valid! Periksa ID atau Password Anda.');
   };
 
+  // 6. PENGOLAH DATA RIWAYAT REFERENSI LAPORAN
   const displayHistory = useMemo(() => {
     if (!currentUser) return {};
     const groups: { [key: string]: { type: string, logs: any[] } } = {};
@@ -238,6 +250,7 @@ export default function DashboardPage() {
     return groups;
   }, [currentUser, historyFilter, personalLogs, searchQuery, masterUserDatabase]);
 
+  // HITUNG PERSENTASE DINAMIS UNTUK LINGKARAN PERFORMANCE
   const dynamicPerformancePercentage = useMemo(() => {
     if (!currentUser || currentUser.type === 'ADMIN') return 0;
     
@@ -277,33 +290,26 @@ export default function DashboardPage() {
     );
   }
 
-  // UI RESPONSIVE: DASHBOARD KONTEN UTAMA
   return (
     <div className="min-h-screen bg-[#fff5f8] text-black font-sans pb-10">
-      {/* Navbar Responsif (Susun ke bawah di HP, Samping di Laptop) */}
       <nav className="bg-white/80 backdrop-blur-md border-b border-pink-50 p-4 sm:p-5 sticky top-0 z-50 flex flex-col sm:flex-row justify-between items-center gap-4 sm:px-10 shadow-sm text-black">
         <h1 className="font-black text-pink-600 text-xl sm:text-2xl tracking-tighter italic">GAMA.</h1>
-        
-        {/* Tab switcher scrollable di HP */}
         <div className="flex gap-1 sm:gap-2 bg-gray-50 p-1 rounded-2xl border border-gray-100 max-w-full overflow-x-auto no-scrollbar">
           <button onClick={() => setActiveTab('dashboard')} className={`whitespace-nowrap px-4 sm:px-6 py-2 text-[9px] sm:text-[10px] font-black rounded-xl transition-all ${activeTab === 'dashboard' ? 'bg-white text-pink-600 shadow-sm' : 'text-gray-400'}`}>DASHBOARD</button>
           <button onClick={() => setActiveTab('history')} className={`whitespace-nowrap px-4 sm:px-6 py-2 text-[9px] sm:text-[10px] font-black rounded-xl transition-all ${activeTab === 'history' ? 'bg-white text-pink-600 shadow-sm' : 'text-gray-400'}`}>REPORTS</button>
           {currentUser.type === 'ADMIN' && <button onClick={() => setActiveTab('users')} className={`whitespace-nowrap px-4 sm:px-6 py-2 text-[9px] sm:text-[10px] font-black rounded-xl transition-all ${activeTab === 'users' ? 'bg-white text-pink-600 shadow-sm' : 'text-gray-400'}`}>DATABASE</button>}
         </div>
-        
         <button onClick={() => { setIsLoggedIn(false); setCurrentUser(null); }} className="w-full sm:w-auto text-[9px] sm:text-[10px] font-black text-white bg-black px-5 py-2 rounded-xl text-center">LOGOUT</button>
       </nav>
 
       <div className="max-w-7xl mx-auto p-4 sm:p-8">
         {activeTab === 'dashboard' && (
           <div className="space-y-6 sm:space-y-8 text-black">
-            {/* Welcome Banner */}
             <div className="bg-white p-6 sm:p-12 rounded-[2rem] sm:rounded-[4rem] shadow-sm border border-pink-50 text-black">
               <h2 className="text-2xl sm:text-4xl font-black text-gray-800 tracking-tight">Hai, {currentUser.fullName}! 👋</h2>
               <p className="text-gray-400 font-bold uppercase text-[9px] sm:text-[10px] mt-1 sm:mt-2 tracking-widest">{currentUser.position} • {currentUser.type}</p>
             </div>
 
-            {/* Grid Layout Grid Utama (1 Kolom di HP, 3 Kolom di Laptop) */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
               {currentUser.type === 'ADMIN' ? (
                 <>
@@ -313,8 +319,6 @@ export default function DashboardPage() {
                         {[40, 70, 45, 90, 65, 80, 100].map((h, i) => <div key={i} className="w-2.5 sm:w-3 bg-pink-500 rounded-full" style={{height: `${h}%`}}></div>)}
                     </div>
                   </div>
-                  
-                  {/* Grid Box Admin Total Data (Menjadi stacked di HP) */}
                   <div className="bg-white p-6 sm:p-10 rounded-[2rem] sm:rounded-[3.5rem] border border-pink-100 shadow-sm md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 text-black">
                         <div className="bg-pink-600 p-6 sm:p-8 rounded-[1.5rem] sm:rounded-[2.5rem] text-white">
                             <p className="text-[8px] sm:text-[9px] font-black uppercase opacity-60">Total Users</p>
@@ -328,7 +332,6 @@ export default function DashboardPage() {
                 </>
               ) : (
                 <>
-                  {/* Form Input Kerja Pemagang / Staff */}
                   <div className="bg-white p-6 sm:p-10 rounded-[2rem] sm:rounded-[3.5rem] border border-pink-100 shadow-sm md:col-span-2 text-black">
                     <h4 className="text-xs font-black text-pink-600 mb-4 sm:mb-6 uppercase italic">Input Aktivitas Harian</h4>
                     <form onSubmit={handleAddActivity} className="space-y-4 sm:space-y-5">
@@ -349,8 +352,6 @@ export default function DashboardPage() {
                         <button className="bg-pink-600 text-white w-full py-4 rounded-[1.5rem] sm:rounded-[2rem] font-black text-[10px] sm:text-[11px] shadow-xl shadow-pink-100 uppercase tracking-widest">Setor Laporan</button>
                     </form>
                   </div>
-                  
-                  {/* Lingkaran Dinamis Progress Performa */}
                   <div className="bg-white p-6 sm:p-10 rounded-[2rem] sm:rounded-[3.5rem] border border-pink-100 shadow-sm flex flex-col items-center justify-center text-black">
                     <p className="text-[8px] sm:text-[9px] font-black text-gray-400 uppercase mb-4 sm:mb-8">Performance</p>
                     <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-full border-[8px] sm:border-[12px] border-pink-600 border-t-pink-50 flex items-center justify-center shadow-lg">
@@ -365,7 +366,6 @@ export default function DashboardPage() {
 
         {activeTab === 'history' && (
           <div className="space-y-6 sm:space-y-8 text-black">
-            {/* Filter Search Area Responsif */}
             <div className="flex flex-col md:flex-row gap-4 items-center justify-center bg-white p-4 sm:p-8 rounded-[1.5rem] sm:rounded-[3rem] shadow-sm border border-pink-50">
                 {currentUser.type === 'ADMIN' && (
                     <div className="flex gap-1 bg-gray-50 p-1 rounded-xl w-full md:w-auto overflow-x-auto">
@@ -380,7 +380,6 @@ export default function DashboardPage() {
                 </div>
             </div>
 
-            {/* List Riwayat Laporan (Responsif Table Wrapper) */}
             <div className="space-y-4 sm:space-y-6 text-black">
               {Object.keys(displayHistory).map(name => {
                 const currentGroup = (displayHistory as any)[name];
@@ -402,7 +401,6 @@ export default function DashboardPage() {
 
                     {(expandedUser === name || currentUser.type !== 'ADMIN') && (
                       <div className="p-4 sm:p-10 bg-white overflow-x-auto text-black">
-                        {/* Ditambahkan min-w agar tabel tidak gepeng di layar HP kecil */}
                         <table className="w-full text-left text-black min-w-[500px]">
                           <thead className="text-[8px] sm:text-[9px] font-black text-gray-300 uppercase tracking-widest border-b border-gray-50">
                             <tr>
@@ -442,7 +440,6 @@ export default function DashboardPage() {
 
         {activeTab === 'users' && currentUser.type === 'ADMIN' && (
           <div className="space-y-8 sm:space-y-10 text-black">
-            {/* Tabel Master Database User Responsif */}
             <div className="bg-white p-4 sm:p-12 rounded-[1.5rem] sm:rounded-[4rem] shadow-sm border border-pink-100 overflow-x-auto text-black">
                 <table className="w-full text-left text-black min-w-[550px]">
                     <thead className="text-[8px] sm:text-[9px] font-black text-pink-400 uppercase bg-pink-50/50 text-black">
@@ -454,8 +451,9 @@ export default function DashboardPage() {
                                 <td className="p-4 font-black text-pink-600">{u.idNama}</td>
                                 <td className="p-4 text-gray-600 uppercase">{u.fullName}</td>
                                 <td className="p-4"><span className={`px-2.5 py-1 rounded-md text-[7px] sm:text-[8px] font-black ${u.type === 'INTERN' ? 'bg-blue-50 text-blue-600' : 'bg-pink-50 text-pink-600'}`}>{u.type}</span></td>
+                                {/* 🔥 BAGIAN PASSWORD HINT DI BAWAH SINI SUDAH BERSIH DARI TEKS 'atau gama123' 🔥 */}
                                 <td className="p-4 font-mono text-[9px] sm:text-[10px] text-gray-500 bg-pink-50/10">
-                                  {u.idNama.split(' ')[0].toLowerCase()}123 atau gama123
+                                  {u.idNama.split(' ')[0].toLowerCase()}123
                                 </td>
                             </tr>
                         ))}
@@ -463,7 +461,6 @@ export default function DashboardPage() {
                 </table>
             </div>
 
-            {/* Form Pendaftaran User Baru Admin */}
             <div className="bg-black p-6 sm:p-12 rounded-[2rem] sm:rounded-[4rem] shadow-2xl text-white">
                 <h3 className="text-white font-black text-lg sm:text-xl mb-6 sm:mb-8 italic">Register New User</h3>
                 <form onSubmit={handleAddNewUser} className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 items-end">
